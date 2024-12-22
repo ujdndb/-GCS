@@ -1,0 +1,197 @@
+﻿using GCS_Mavlink_Comm;
+using Sunny.UI;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace GCS_Manger
+{
+    public partial class DroneCMD : UIForm
+    {
+        private MavlinkComm _mavlinkComm;
+        private MilliTimer _milliTimer = new MilliTimer();
+        private XboxController _xboxController;
+        private bool _xboxCtrol = false;
+        private byte[] RCPacket;
+        public DroneCMD(MavlinkComm mavlinkComm)
+        {
+            this.AutoScaleMode = AutoScaleMode.Dpi;
+            InitializeComponent();
+            _mavlinkComm = mavlinkComm;
+            
+        }
+
+        private void DroneCMD_Load(object sender, EventArgs e)
+        {
+            float dpiScaleFactor;
+            using (Graphics graphics = this.CreateGraphics()) dpiScaleFactor = graphics.DpiX / 96.0f;
+            this.titleHeight = (int)(this.titleHeight * dpiScaleFactor);
+
+            _milliTimer.OpenTimer(_milliTimer, 100, TimerTick);
+            _xboxController = new XboxController(_mavlinkComm);
+            cb_flyMode.SelectedIndex = 0;
+        }
+
+        private void bt_Arm_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.Arm(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private void bt_Disarm_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.Disarm(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private void bt_Takeoff_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.Takeoff(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private void bt_Return_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.Return(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private void bt_Land_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.Land(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
+        private void bt_FlyModeSet_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = SetCMD.FlyMode(CMD_ID, 0, cb_flyMode.Text);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private byte _CmdID = 0;
+
+        /// <summary>
+        /// 指令发送ID
+        /// </summary>
+        public byte CMD_ID 
+        { 
+            get => _CmdID;
+            set
+            {
+                _CmdID = value;
+            }
+        }
+
+        //获取XBOX的mavlink包
+        private void ControlType()
+        {
+            if (CheckBox_USAHandle.Checked == true && CheckBox_JapanHandle.Checked == false)
+            {
+                _xboxController.ControlType = 0;
+            }
+            else if (CheckBox_USAHandle.Checked == false && CheckBox_JapanHandle.Checked == true)
+            {
+                _xboxController.ControlType = 1;
+            }
+        }
+        private void CheckBox_XboxCtrol_Click(object sender, EventArgs e)
+        {
+            if (CheckBox_USAHandle.Checked == false && CheckBox_JapanHandle.Checked == false)
+            {
+                CheckBox_XboxCtrol.Checked = false;
+                MessageBox.Show("请选择操作模式");
+            }
+            else
+            {
+                if (CheckBox_XboxCtrol.Checked == true)
+                {
+                    string mode;
+                    if (CheckBox_USAHandle.Checked == true)
+                    {
+                        mode = CheckBox_USAHandle.Text;
+                    }
+                    else
+                    {
+                        mode = CheckBox_JapanHandle.Text;
+                    }
+
+                    DialogResult result = MessageBox.Show($"确定启用xbox控制({mode})", "确认", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (result == DialogResult.Yes)
+                    {
+                        ControlType();
+                        CheckBox_XboxCtrol.Checked = true;
+                        CheckBox_JapanHandle.Enabled = false;
+                        CheckBox_USAHandle.Enabled = false;
+                        _xboxController.StartController();
+                        //_xboxCtrol = true;
+                    }
+                    else
+                    {
+                        CheckBox_XboxCtrol.Checked = false;
+                    }
+                }
+                else
+                {
+                    DialogResult result = MessageBox.Show($"确定取消xbox控制", "确认", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (result == DialogResult.Yes)
+                    {
+                        CheckBox_XboxCtrol.Checked = false;
+                        CheckBox_JapanHandle.Enabled = true;
+                        CheckBox_USAHandle.Enabled = true;
+                        _xboxController.StopController();
+                        //_xboxCtrol = false;
+                    }
+                    else
+                    {
+                        CheckBox_XboxCtrol.Checked = true;
+                    }
+                }
+
+            }
+        }
+
+        private void CheckBox_USAHandle_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckBox_JapanHandle.Checked = !CheckBox_USAHandle.Checked;
+        }
+
+        private void CheckBox_JapanHandle_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckBox_USAHandle.Checked = !CheckBox_JapanHandle.Checked;
+        }
+
+        private void TimerTick(object sender, EventArgs e)                      // 时钟刷新
+        {
+            // 标志位自增
+            //_milliTimer._count++;
+
+            //// xbox控制发送
+            //if (_milliTimer._count % (500 / _milliTimer.Interval) == 0)
+            //{
+            //    if (_mavlinkComm.PX4.ConnStatus)
+            //    {
+            //        if (_xboxCtrol)
+            //        {
+            //            _xboxController.SysID = CMD_ID;
+            //            _mavlinkComm.PX4.Send(RCPacket);
+            //        }
+            //    }
+
+            //}
+
+        }
+
+
+    }
+}
