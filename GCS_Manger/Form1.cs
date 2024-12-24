@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using HUD;
 using System.Windows.Forms.Integration;
+using GCS_Manger.HttpComm;
 
 
 namespace GCS_Manger
@@ -133,7 +134,7 @@ namespace GCS_Manger
                 lb_yaw.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.yaw * (180.0f / Math.PI)).ToString("F2");
                 lb_pitch.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.pitch * (180.0f / Math.PI)).ToString("F2");
                 lb_roll.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.roll * (180.0f / Math.PI)).ToString("F2");
-                lb_alt.Text = _mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.alt.ToString("F2");
+                lb_alt.Text = _mavlinkComm.PX4.DroneStates[_ID].Altitude.altitude_relative.ToString("F2");
                 lb_vet.Text = _mavlinkComm.PX4.DroneStates[_ID].VFRHUD.groundspeed.ToString("F2");
                 lb_GpsStar.Text = _mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.satellites_visible.ToString();
 
@@ -156,7 +157,12 @@ namespace GCS_Manger
                 }
 
                 //解锁状态
-                int isArmed = (_mavlinkComm.PX4.DroneStates[_ID].Heartbeat.base_mode & (byte)MAVLink.MAV_MODE_FLAG.SAFETY_ARMED);
+                int isArmed = (_mavlinkComm.PX4.DroneStates[_ID].Heartbeat.base_mode & (byte)MAVLink.MAV_MODE_FLAG.SAFETY_ARMED)-127; //按位与溢出 -127
+
+                //for test
+                lb_test.Text = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq.ToString(); //任务序号
+                MessageAppSend.A = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq;
+
                 if (isArmed == 1)
                 {
                     lb_lockStates.Text = "已解锁";
@@ -167,7 +173,7 @@ namespace GCS_Manger
                 }
 
                 //定位模式
-                
+
                 if (_mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.fix_type == 0) lb_locationMode.Text = "No GPS";
                 else if (_mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.fix_type == 1) lb_locationMode.Text = "No Fix";
                 else if (_mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.fix_type == 2) lb_locationMode.Text = "2D Fix";
@@ -176,7 +182,7 @@ namespace GCS_Manger
                 else if (_mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.fix_type == 5) lb_locationMode.Text = "RTK Float";
                 else if (_mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.fix_type == 6) lb_locationMode.Text = "RTK Fixed";
 
-
+                
             }
 
         }

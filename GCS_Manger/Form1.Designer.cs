@@ -43,7 +43,10 @@
             this.label1 = new System.Windows.Forms.Label();
             this.lb_timeNow = new System.Windows.Forms.Label();
             this.panel_Map = new System.Windows.Forms.Panel();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtOutput = new System.Windows.Forms.TextBox();
             this.gp_DroneStates = new System.Windows.Forms.GroupBox();
+            this.lb_test = new Sunny.UI.UILabel();
             this.lb_DroneId = new Sunny.UI.UILabel();
             this.lb_GpsStar = new Sunny.UI.UILabel();
             this.uiLabel13 = new Sunny.UI.UILabel();
@@ -65,13 +68,11 @@
             this.lb_flyMode = new Sunny.UI.UILabel();
             this.uiLabel1 = new Sunny.UI.UILabel();
             this.panel_HUD = new System.Windows.Forms.Panel();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtOutput = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_logo)).BeginInit();
             this.panel_Map.SuspendLayout();
-            this.gp_DroneStates.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.gp_DroneStates.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -302,13 +303,38 @@
             this.panel_Map.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel_Map.Location = new System.Drawing.Point(0, 0);
             this.panel_Map.Name = "panel_Map";
-            this.panel_Map.Size = new System.Drawing.Size(1920, 1040);
+            this.panel_Map.Size = new System.Drawing.Size(1920, 800);
             this.panel_Map.TabIndex = 1;
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.txtOutput);
+            this.groupBox1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.groupBox1.Location = new System.Drawing.Point(1557, 636);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(359, 401);
+            this.groupBox1.TabIndex = 17;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "系统信息";
+            // 
+            // txtOutput
+            // 
+            this.txtOutput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
+            this.txtOutput.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtOutput.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.txtOutput.Location = new System.Drawing.Point(6, 25);
+            this.txtOutput.Multiline = true;
+            this.txtOutput.Name = "txtOutput";
+            this.txtOutput.ReadOnly = true;
+            this.txtOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtOutput.Size = new System.Drawing.Size(347, 367);
+            this.txtOutput.TabIndex = 1;
             // 
             // gp_DroneStates
             // 
             this.gp_DroneStates.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.gp_DroneStates.Controls.Add(this.lb_test);
             this.gp_DroneStates.Controls.Add(this.lb_DroneId);
             this.gp_DroneStates.Controls.Add(this.lb_GpsStar);
             this.gp_DroneStates.Controls.Add(this.uiLabel13);
@@ -336,6 +362,17 @@
             this.gp_DroneStates.TabIndex = 16;
             this.gp_DroneStates.TabStop = false;
             this.gp_DroneStates.Text = "飞行器状态";
+            // 
+            // lb_test
+            // 
+            this.lb_test.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lb_test.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.lb_test.Location = new System.Drawing.Point(88, 84);
+            this.lb_test.Name = "lb_test";
+            this.lb_test.Size = new System.Drawing.Size(161, 23);
+            this.lb_test.TabIndex = 18;
+            this.lb_test.Text = "-";
+            this.lb_test.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lb_DroneId
             // 
@@ -567,36 +604,12 @@
             this.panel_HUD.Size = new System.Drawing.Size(361, 318);
             this.panel_HUD.TabIndex = 15;
             // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.txtOutput);
-            this.groupBox1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.groupBox1.Location = new System.Drawing.Point(1557, 636);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(359, 401);
-            this.groupBox1.TabIndex = 17;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "系统信息";
-            // 
-            // txtOutput
-            // 
-            this.txtOutput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(249)))), ((int)(((byte)(255)))));
-            this.txtOutput.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtOutput.Font = new System.Drawing.Font("微软雅黑", 10F);
-            this.txtOutput.Location = new System.Drawing.Point(6, 25);
-            this.txtOutput.Multiline = true;
-            this.txtOutput.Name = "txtOutput";
-            this.txtOutput.ReadOnly = true;
-            this.txtOutput.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtOutput.Size = new System.Drawing.Size(347, 367);
-            this.txtOutput.TabIndex = 1;
-            // 
             // Form1
             // 
             this.AllowShowTitle = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1920, 1040);
+            this.ClientSize = new System.Drawing.Size(1920, 800);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel_Map);
             this.EscClose = true;
@@ -606,16 +619,15 @@
             this.ShowIcon = false;
             this.ShowTitle = false;
             this.Text = "Form1";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.ZoomScaleRect = new System.Drawing.Rectangle(15, 15, 800, 450);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_logo)).EndInit();
             this.panel_Map.ResumeLayout(false);
-            this.gp_DroneStates.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.gp_DroneStates.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -660,6 +672,7 @@
         private Sunny.UI.UILabel lb_DroneId;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TextBox txtOutput;
+        private Sunny.UI.UILabel lb_test;
     }
 }
 

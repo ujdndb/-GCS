@@ -151,6 +151,32 @@
             this.uiLabel48 = new Sunny.UI.UILabel();
             this.cb_RTK_Type = new Sunny.UI.UIComboBox();
             this.uiLabel49 = new Sunny.UI.UILabel();
+            this.groupBox5 = new System.Windows.Forms.GroupBox();
+            this.bt_AppServerConnect = new Sunny.UI.UISymbolButton();
+            this.tb_AppServerConnect = new Sunny.UI.UITabControl();
+            this.AppServer_COM = new System.Windows.Forms.TabPage();
+            this.cb_AppServerBauds = new Sunny.UI.UIComboBox();
+            this.uiLabel50 = new Sunny.UI.UILabel();
+            this.cb_AppServerPort = new Sunny.UI.UIComboBox();
+            this.uiLabel51 = new Sunny.UI.UILabel();
+            this.AppServer_TCP = new System.Windows.Forms.TabPage();
+            this.tb_AppServer_TCPPort = new Sunny.UI.UITextBox();
+            this.tb_AppServer_TCPIP = new Sunny.UI.UITextBox();
+            this.uiLabel52 = new Sunny.UI.UILabel();
+            this.uiLabel53 = new Sunny.UI.UILabel();
+            this.AppServer_UDP = new System.Windows.Forms.TabPage();
+            this.tb_AppServer_UDPAimPort = new Sunny.UI.UITextBox();
+            this.tb_AppServer_UDPAimIP = new Sunny.UI.UITextBox();
+            this.uiLabel54 = new Sunny.UI.UILabel();
+            this.uiLabel55 = new Sunny.UI.UILabel();
+            this.tb_AppServer_UDPLocalPort = new Sunny.UI.UITextBox();
+            this.tb_AppServer_UDPLocalIP = new Sunny.UI.UITextBox();
+            this.uiLabel56 = new Sunny.UI.UILabel();
+            this.uiLabel57 = new Sunny.UI.UILabel();
+            this.cb_AppServerType = new Sunny.UI.UIComboBox();
+            this.uiLabel58 = new Sunny.UI.UILabel();
+            this.uiSymbolButton1 = new Sunny.UI.UISymbolButton();
+            this.uiSymbolButton2 = new Sunny.UI.UISymbolButton();
             this.groupBox4.SuspendLayout();
             this.RTKComm_out.SuspendLayout();
             this.RTK_Com_out.SuspendLayout();
@@ -175,6 +201,11 @@
             this.rtkCom.SuspendLayout();
             this.rtkTcp.SuspendLayout();
             this.rtkUdp.SuspendLayout();
+            this.groupBox5.SuspendLayout();
+            this.tb_AppServerConnect.SuspendLayout();
+            this.AppServer_COM.SuspendLayout();
+            this.AppServer_TCP.SuspendLayout();
+            this.AppServer_UDP.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox4
@@ -2212,11 +2243,450 @@
             this.uiLabel49.Text = "通讯类型：";
             this.uiLabel49.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // groupBox5
+            // 
+            this.groupBox5.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox5.Controls.Add(this.bt_AppServerConnect);
+            this.groupBox5.Controls.Add(this.tb_AppServerConnect);
+            this.groupBox5.Controls.Add(this.cb_AppServerType);
+            this.groupBox5.Controls.Add(this.uiLabel58);
+            this.groupBox5.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.groupBox5.Location = new System.Drawing.Point(607, 268);
+            this.groupBox5.Name = "groupBox5";
+            this.groupBox5.Size = new System.Drawing.Size(296, 220);
+            this.groupBox5.TabIndex = 8;
+            this.groupBox5.TabStop = false;
+            this.groupBox5.Text = "App服务器";
+            // 
+            // bt_AppServerConnect
+            // 
+            this.bt_AppServerConnect.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.bt_AppServerConnect.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.bt_AppServerConnect.FillColor2 = System.Drawing.Color.Black;
+            this.bt_AppServerConnect.FillColorGradient = true;
+            this.bt_AppServerConnect.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_AppServerConnect.Location = new System.Drawing.Point(99, 180);
+            this.bt_AppServerConnect.MinimumSize = new System.Drawing.Size(1, 1);
+            this.bt_AppServerConnect.Name = "bt_AppServerConnect";
+            this.bt_AppServerConnect.Size = new System.Drawing.Size(90, 35);
+            this.bt_AppServerConnect.Symbol = 361633;
+            this.bt_AppServerConnect.SymbolOffset = new System.Drawing.Point(0, 2);
+            this.bt_AppServerConnect.SymbolSize = 20;
+            this.bt_AppServerConnect.TabIndex = 68;
+            this.bt_AppServerConnect.Text = "连 接";
+            this.bt_AppServerConnect.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            // 
+            // tb_AppServerConnect
+            // 
+            this.tb_AppServerConnect.Controls.Add(this.AppServer_COM);
+            this.tb_AppServerConnect.Controls.Add(this.AppServer_TCP);
+            this.tb_AppServerConnect.Controls.Add(this.AppServer_UDP);
+            this.tb_AppServerConnect.DrawMode = System.Windows.Forms.TabDrawMode.OwnerDrawFixed;
+            this.tb_AppServerConnect.FillColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServerConnect.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.tb_AppServerConnect.ItemSize = new System.Drawing.Size(0, 1);
+            this.tb_AppServerConnect.Location = new System.Drawing.Point(12, 55);
+            this.tb_AppServerConnect.MainPage = "";
+            this.tb_AppServerConnect.MenuStyle = Sunny.UI.UIMenuStyle.Custom;
+            this.tb_AppServerConnect.Name = "tb_AppServerConnect";
+            this.tb_AppServerConnect.SelectedIndex = 0;
+            this.tb_AppServerConnect.Size = new System.Drawing.Size(271, 118);
+            this.tb_AppServerConnect.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.tb_AppServerConnect.Style = Sunny.UI.UIStyle.Custom;
+            this.tb_AppServerConnect.TabBackColor = System.Drawing.Color.White;
+            this.tb_AppServerConnect.TabIndex = 67;
+            this.tb_AppServerConnect.TabVisible = false;
+            this.tb_AppServerConnect.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            // 
+            // AppServer_COM
+            // 
+            this.AppServer_COM.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.AppServer_COM.Controls.Add(this.cb_AppServerBauds);
+            this.AppServer_COM.Controls.Add(this.uiLabel50);
+            this.AppServer_COM.Controls.Add(this.cb_AppServerPort);
+            this.AppServer_COM.Controls.Add(this.uiLabel51);
+            this.AppServer_COM.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.AppServer_COM.Location = new System.Drawing.Point(0, 0);
+            this.AppServer_COM.Name = "AppServer_COM";
+            this.AppServer_COM.Size = new System.Drawing.Size(271, 118);
+            this.AppServer_COM.TabIndex = 2;
+            this.AppServer_COM.Text = "串口";
+            // 
+            // cb_AppServerBauds
+            // 
+            this.cb_AppServerBauds.BackColor = System.Drawing.Color.Transparent;
+            this.cb_AppServerBauds.DataSource = null;
+            this.cb_AppServerBauds.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
+            this.cb_AppServerBauds.FillColor = System.Drawing.Color.White;
+            this.cb_AppServerBauds.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.cb_AppServerBauds.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(82)))), ((int)(((byte)(100)))));
+            this.cb_AppServerBauds.ItemForeColor = System.Drawing.Color.White;
+            this.cb_AppServerBauds.ItemHeight = 18;
+            this.cb_AppServerBauds.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.cb_AppServerBauds.Items.AddRange(new object[] {
+            "9600",
+            "19200",
+            "38400",
+            "57600",
+            "115200",
+            "460800",
+            "921600"});
+            this.cb_AppServerBauds.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.cb_AppServerBauds.Location = new System.Drawing.Point(99, 66);
+            this.cb_AppServerBauds.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cb_AppServerBauds.MinimumSize = new System.Drawing.Size(63, 0);
+            this.cb_AppServerBauds.Name = "cb_AppServerBauds";
+            this.cb_AppServerBauds.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.cb_AppServerBauds.Size = new System.Drawing.Size(140, 25);
+            this.cb_AppServerBauds.Style = Sunny.UI.UIStyle.Custom;
+            this.cb_AppServerBauds.SymbolSize = 15;
+            this.cb_AppServerBauds.TabIndex = 52;
+            this.cb_AppServerBauds.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.cb_AppServerBauds.Watermark = "";
+            // 
+            // uiLabel50
+            // 
+            this.uiLabel50.AutoSize = true;
+            this.uiLabel50.BackColor = System.Drawing.Color.Transparent;
+            this.uiLabel50.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel50.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel50.Location = new System.Drawing.Point(8, 69);
+            this.uiLabel50.Name = "uiLabel50";
+            this.uiLabel50.Size = new System.Drawing.Size(65, 20);
+            this.uiLabel50.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel50.TabIndex = 51;
+            this.uiLabel50.Text = "波特率：";
+            this.uiLabel50.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // cb_AppServerPort
+            // 
+            this.cb_AppServerPort.BackColor = System.Drawing.Color.Transparent;
+            this.cb_AppServerPort.DataSource = null;
+            this.cb_AppServerPort.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
+            this.cb_AppServerPort.FillColor = System.Drawing.Color.White;
+            this.cb_AppServerPort.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.cb_AppServerPort.ItemFillColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(82)))), ((int)(((byte)(100)))));
+            this.cb_AppServerPort.ItemForeColor = System.Drawing.Color.White;
+            this.cb_AppServerPort.ItemHeight = 18;
+            this.cb_AppServerPort.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.cb_AppServerPort.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.cb_AppServerPort.Location = new System.Drawing.Point(99, 28);
+            this.cb_AppServerPort.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cb_AppServerPort.MinimumSize = new System.Drawing.Size(63, 0);
+            this.cb_AppServerPort.Name = "cb_AppServerPort";
+            this.cb_AppServerPort.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.cb_AppServerPort.Size = new System.Drawing.Size(140, 25);
+            this.cb_AppServerPort.Style = Sunny.UI.UIStyle.Custom;
+            this.cb_AppServerPort.SymbolSize = 15;
+            this.cb_AppServerPort.TabIndex = 50;
+            this.cb_AppServerPort.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.cb_AppServerPort.Watermark = "";
+            this.cb_AppServerPort.SelectedIndexChanged += new System.EventHandler(this.cb_AppServerPort_SelectedIndexChanged);
+            // 
+            // uiLabel51
+            // 
+            this.uiLabel51.AutoSize = true;
+            this.uiLabel51.BackColor = System.Drawing.Color.Transparent;
+            this.uiLabel51.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel51.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel51.Location = new System.Drawing.Point(8, 31);
+            this.uiLabel51.Name = "uiLabel51";
+            this.uiLabel51.Size = new System.Drawing.Size(65, 20);
+            this.uiLabel51.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel51.TabIndex = 49;
+            this.uiLabel51.Text = "串口号：";
+            this.uiLabel51.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // AppServer_TCP
+            // 
+            this.AppServer_TCP.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.AppServer_TCP.Controls.Add(this.tb_AppServer_TCPPort);
+            this.AppServer_TCP.Controls.Add(this.tb_AppServer_TCPIP);
+            this.AppServer_TCP.Controls.Add(this.uiLabel52);
+            this.AppServer_TCP.Controls.Add(this.uiLabel53);
+            this.AppServer_TCP.Location = new System.Drawing.Point(0, 0);
+            this.AppServer_TCP.Name = "AppServer_TCP";
+            this.AppServer_TCP.Size = new System.Drawing.Size(271, 118);
+            this.AppServer_TCP.TabIndex = 1;
+            this.AppServer_TCP.Text = "TCP";
+            // 
+            // tb_AppServer_TCPPort
+            // 
+            this.tb_AppServer_TCPPort.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_TCPPort.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_TCPPort.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.tb_AppServer_TCPPort.Location = new System.Drawing.Point(94, 66);
+            this.tb_AppServer_TCPPort.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_TCPPort.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_TCPPort.Name = "tb_AppServer_TCPPort";
+            this.tb_AppServer_TCPPort.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_TCPPort.ShowText = false;
+            this.tb_AppServer_TCPPort.Size = new System.Drawing.Size(140, 25);
+            this.tb_AppServer_TCPPort.TabIndex = 48;
+            this.tb_AppServer_TCPPort.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_TCPPort.Watermark = "";
+            // 
+            // tb_AppServer_TCPIP
+            // 
+            this.tb_AppServer_TCPIP.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_TCPIP.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_TCPIP.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.tb_AppServer_TCPIP.Location = new System.Drawing.Point(94, 27);
+            this.tb_AppServer_TCPIP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_TCPIP.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_TCPIP.Name = "tb_AppServer_TCPIP";
+            this.tb_AppServer_TCPIP.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_TCPIP.ShowText = false;
+            this.tb_AppServer_TCPIP.Size = new System.Drawing.Size(140, 25);
+            this.tb_AppServer_TCPIP.TabIndex = 46;
+            this.tb_AppServer_TCPIP.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_TCPIP.Watermark = "";
+            // 
+            // uiLabel52
+            // 
+            this.uiLabel52.AutoSize = true;
+            this.uiLabel52.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel52.Font = new System.Drawing.Font("微软雅黑", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel52.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel52.Location = new System.Drawing.Point(5, 69);
+            this.uiLabel52.Name = "uiLabel52";
+            this.uiLabel52.Size = new System.Drawing.Size(78, 19);
+            this.uiLabel52.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel52.TabIndex = 47;
+            this.uiLabel52.Text = "远程 端口：";
+            this.uiLabel52.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiLabel53
+            // 
+            this.uiLabel53.AutoSize = true;
+            this.uiLabel53.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel53.Font = new System.Drawing.Font("微软雅黑", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel53.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel53.Location = new System.Drawing.Point(5, 32);
+            this.uiLabel53.Name = "uiLabel53";
+            this.uiLabel53.Size = new System.Drawing.Size(64, 19);
+            this.uiLabel53.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel53.TabIndex = 45;
+            this.uiLabel53.Text = "远程 IP：";
+            this.uiLabel53.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // AppServer_UDP
+            // 
+            this.AppServer_UDP.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.AppServer_UDP.Controls.Add(this.tb_AppServer_UDPAimPort);
+            this.AppServer_UDP.Controls.Add(this.tb_AppServer_UDPAimIP);
+            this.AppServer_UDP.Controls.Add(this.uiLabel54);
+            this.AppServer_UDP.Controls.Add(this.uiLabel55);
+            this.AppServer_UDP.Controls.Add(this.tb_AppServer_UDPLocalPort);
+            this.AppServer_UDP.Controls.Add(this.tb_AppServer_UDPLocalIP);
+            this.AppServer_UDP.Controls.Add(this.uiLabel56);
+            this.AppServer_UDP.Controls.Add(this.uiLabel57);
+            this.AppServer_UDP.Location = new System.Drawing.Point(0, 0);
+            this.AppServer_UDP.Name = "AppServer_UDP";
+            this.AppServer_UDP.Size = new System.Drawing.Size(271, 118);
+            this.AppServer_UDP.TabIndex = 3;
+            this.AppServer_UDP.Text = "UDP单播";
+            // 
+            // tb_AppServer_UDPAimPort
+            // 
+            this.tb_AppServer_UDPAimPort.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_UDPAimPort.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_UDPAimPort.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.tb_AppServer_UDPAimPort.Location = new System.Drawing.Point(106, 87);
+            this.tb_AppServer_UDPAimPort.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_UDPAimPort.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_UDPAimPort.Name = "tb_AppServer_UDPAimPort";
+            this.tb_AppServer_UDPAimPort.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_UDPAimPort.ShowText = false;
+            this.tb_AppServer_UDPAimPort.Size = new System.Drawing.Size(153, 25);
+            this.tb_AppServer_UDPAimPort.TabIndex = 56;
+            this.tb_AppServer_UDPAimPort.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_UDPAimPort.Watermark = "";
+            // 
+            // tb_AppServer_UDPAimIP
+            // 
+            this.tb_AppServer_UDPAimIP.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_UDPAimIP.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_UDPAimIP.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.tb_AppServer_UDPAimIP.Location = new System.Drawing.Point(106, 60);
+            this.tb_AppServer_UDPAimIP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_UDPAimIP.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_UDPAimIP.Name = "tb_AppServer_UDPAimIP";
+            this.tb_AppServer_UDPAimIP.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_UDPAimIP.ShowText = false;
+            this.tb_AppServer_UDPAimIP.Size = new System.Drawing.Size(153, 25);
+            this.tb_AppServer_UDPAimIP.TabIndex = 54;
+            this.tb_AppServer_UDPAimIP.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_UDPAimIP.Watermark = "";
+            // 
+            // uiLabel54
+            // 
+            this.uiLabel54.AutoSize = true;
+            this.uiLabel54.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel54.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel54.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel54.Location = new System.Drawing.Point(8, 88);
+            this.uiLabel54.Name = "uiLabel54";
+            this.uiLabel54.Size = new System.Drawing.Size(83, 20);
+            this.uiLabel54.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel54.TabIndex = 55;
+            this.uiLabel54.Text = "目标 端口：";
+            this.uiLabel54.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiLabel55
+            // 
+            this.uiLabel55.AutoSize = true;
+            this.uiLabel55.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel55.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel55.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel55.Location = new System.Drawing.Point(8, 62);
+            this.uiLabel55.Name = "uiLabel55";
+            this.uiLabel55.Size = new System.Drawing.Size(68, 20);
+            this.uiLabel55.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel55.TabIndex = 53;
+            this.uiLabel55.Text = "目标 IP：";
+            this.uiLabel55.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // tb_AppServer_UDPLocalPort
+            // 
+            this.tb_AppServer_UDPLocalPort.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_UDPLocalPort.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_UDPLocalPort.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.tb_AppServer_UDPLocalPort.Location = new System.Drawing.Point(106, 33);
+            this.tb_AppServer_UDPLocalPort.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_UDPLocalPort.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_UDPLocalPort.Name = "tb_AppServer_UDPLocalPort";
+            this.tb_AppServer_UDPLocalPort.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_UDPLocalPort.ShowText = false;
+            this.tb_AppServer_UDPLocalPort.Size = new System.Drawing.Size(153, 25);
+            this.tb_AppServer_UDPLocalPort.TabIndex = 52;
+            this.tb_AppServer_UDPLocalPort.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_UDPLocalPort.Watermark = "";
+            // 
+            // tb_AppServer_UDPLocalIP
+            // 
+            this.tb_AppServer_UDPLocalIP.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.tb_AppServer_UDPLocalIP.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_AppServer_UDPLocalIP.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.tb_AppServer_UDPLocalIP.Location = new System.Drawing.Point(106, 6);
+            this.tb_AppServer_UDPLocalIP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_AppServer_UDPLocalIP.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_AppServer_UDPLocalIP.Name = "tb_AppServer_UDPLocalIP";
+            this.tb_AppServer_UDPLocalIP.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_AppServer_UDPLocalIP.ShowText = false;
+            this.tb_AppServer_UDPLocalIP.Size = new System.Drawing.Size(153, 25);
+            this.tb_AppServer_UDPLocalIP.TabIndex = 50;
+            this.tb_AppServer_UDPLocalIP.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_AppServer_UDPLocalIP.Watermark = "";
+            // 
+            // uiLabel56
+            // 
+            this.uiLabel56.AutoSize = true;
+            this.uiLabel56.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel56.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel56.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel56.Location = new System.Drawing.Point(8, 36);
+            this.uiLabel56.Name = "uiLabel56";
+            this.uiLabel56.Size = new System.Drawing.Size(83, 20);
+            this.uiLabel56.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel56.TabIndex = 51;
+            this.uiLabel56.Text = "本地 端口：";
+            this.uiLabel56.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiLabel57
+            // 
+            this.uiLabel57.AutoSize = true;
+            this.uiLabel57.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.uiLabel57.Font = new System.Drawing.Font("微软雅黑", 10F);
+            this.uiLabel57.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiLabel57.Location = new System.Drawing.Point(8, 10);
+            this.uiLabel57.Name = "uiLabel57";
+            this.uiLabel57.Size = new System.Drawing.Size(68, 20);
+            this.uiLabel57.Style = Sunny.UI.UIStyle.Custom;
+            this.uiLabel57.TabIndex = 49;
+            this.uiLabel57.Text = "本地 IP：";
+            this.uiLabel57.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // cb_AppServerType
+            // 
+            this.cb_AppServerType.DataSource = null;
+            this.cb_AppServerType.FillColor = System.Drawing.Color.White;
+            this.cb_AppServerType.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.cb_AppServerType.ItemHoverColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(200)))), ((int)(((byte)(255)))));
+            this.cb_AppServerType.Items.AddRange(new object[] {
+            "串口",
+            "TCP",
+            "UDP"});
+            this.cb_AppServerType.ItemSelectForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.cb_AppServerType.Location = new System.Drawing.Point(116, 21);
+            this.cb_AppServerType.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cb_AppServerType.MinimumSize = new System.Drawing.Size(63, 0);
+            this.cb_AppServerType.Name = "cb_AppServerType";
+            this.cb_AppServerType.Padding = new System.Windows.Forms.Padding(0, 0, 30, 2);
+            this.cb_AppServerType.Size = new System.Drawing.Size(101, 29);
+            this.cb_AppServerType.SymbolSize = 24;
+            this.cb_AppServerType.TabIndex = 66;
+            this.cb_AppServerType.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.cb_AppServerType.Watermark = "";
+            this.cb_AppServerType.SelectedIndexChanged += new System.EventHandler(this.cb_AppServerType_SelectedIndexChanged);
+            // 
+            // uiLabel58
+            // 
+            this.uiLabel58.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel58.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel58.Location = new System.Drawing.Point(24, 25);
+            this.uiLabel58.Name = "uiLabel58";
+            this.uiLabel58.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel58.TabIndex = 65;
+            this.uiLabel58.Text = "通讯类型：";
+            this.uiLabel58.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // uiSymbolButton1
+            // 
+            this.uiSymbolButton1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiSymbolButton1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiSymbolButton1.FillColor2 = System.Drawing.Color.Black;
+            this.uiSymbolButton1.FillColorGradient = true;
+            this.uiSymbolButton1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiSymbolButton1.Location = new System.Drawing.Point(102, 525);
+            this.uiSymbolButton1.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiSymbolButton1.Name = "uiSymbolButton1";
+            this.uiSymbolButton1.Size = new System.Drawing.Size(90, 35);
+            this.uiSymbolButton1.Symbol = 361633;
+            this.uiSymbolButton1.SymbolOffset = new System.Drawing.Point(0, 2);
+            this.uiSymbolButton1.SymbolSize = 20;
+            this.uiSymbolButton1.TabIndex = 69;
+            this.uiSymbolButton1.Text = "连 接";
+            this.uiSymbolButton1.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiSymbolButton1.Click += new System.EventHandler(this.uiSymbolButton1_Click);
+            // 
+            // uiSymbolButton2
+            // 
+            this.uiSymbolButton2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.uiSymbolButton2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.uiSymbolButton2.FillColor2 = System.Drawing.Color.Black;
+            this.uiSymbolButton2.FillColorGradient = true;
+            this.uiSymbolButton2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiSymbolButton2.Location = new System.Drawing.Point(399, 525);
+            this.uiSymbolButton2.MinimumSize = new System.Drawing.Size(1, 1);
+            this.uiSymbolButton2.Name = "uiSymbolButton2";
+            this.uiSymbolButton2.Size = new System.Drawing.Size(90, 35);
+            this.uiSymbolButton2.Symbol = 361633;
+            this.uiSymbolButton2.SymbolOffset = new System.Drawing.Point(0, 2);
+            this.uiSymbolButton2.SymbolSize = 20;
+            this.uiSymbolButton2.TabIndex = 70;
+            this.uiSymbolButton2.Text = "连 接";
+            this.uiSymbolButton2.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiSymbolButton2.Click += new System.EventHandler(this.uiSymbolButton2_Click);
+            // 
             // CommConnect
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(916, 491);
+            this.ClientSize = new System.Drawing.Size(916, 700);
+            this.Controls.Add(this.uiSymbolButton2);
+            this.Controls.Add(this.uiSymbolButton1);
+            this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.groupBox3);
@@ -2270,6 +2740,14 @@
             this.rtkTcp.PerformLayout();
             this.rtkUdp.ResumeLayout(false);
             this.rtkUdp.PerformLayout();
+            this.groupBox5.ResumeLayout(false);
+            this.tb_AppServerConnect.ResumeLayout(false);
+            this.AppServer_COM.ResumeLayout(false);
+            this.AppServer_COM.PerformLayout();
+            this.AppServer_TCP.ResumeLayout(false);
+            this.AppServer_TCP.PerformLayout();
+            this.AppServer_UDP.ResumeLayout(false);
+            this.AppServer_UDP.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -2399,5 +2877,31 @@
         private Sunny.UI.UILabel uiLabel48;
         private Sunny.UI.UIComboBox cb_RTK_Type;
         private Sunny.UI.UILabel uiLabel49;
+        private System.Windows.Forms.GroupBox groupBox5;
+        private Sunny.UI.UISymbolButton bt_AppServerConnect;
+        private Sunny.UI.UITabControl tb_AppServerConnect;
+        private System.Windows.Forms.TabPage AppServer_COM;
+        private Sunny.UI.UIComboBox cb_AppServerBauds;
+        private Sunny.UI.UILabel uiLabel50;
+        private Sunny.UI.UIComboBox cb_AppServerPort;
+        private Sunny.UI.UILabel uiLabel51;
+        private System.Windows.Forms.TabPage AppServer_TCP;
+        private Sunny.UI.UITextBox tb_AppServer_TCPPort;
+        private Sunny.UI.UITextBox tb_AppServer_TCPIP;
+        private Sunny.UI.UILabel uiLabel52;
+        private Sunny.UI.UILabel uiLabel53;
+        private System.Windows.Forms.TabPage AppServer_UDP;
+        private Sunny.UI.UITextBox tb_AppServer_UDPAimPort;
+        private Sunny.UI.UITextBox tb_AppServer_UDPAimIP;
+        private Sunny.UI.UILabel uiLabel54;
+        private Sunny.UI.UILabel uiLabel55;
+        private Sunny.UI.UITextBox tb_AppServer_UDPLocalPort;
+        private Sunny.UI.UITextBox tb_AppServer_UDPLocalIP;
+        private Sunny.UI.UILabel uiLabel56;
+        private Sunny.UI.UILabel uiLabel57;
+        private Sunny.UI.UIComboBox cb_AppServerType;
+        private Sunny.UI.UILabel uiLabel58;
+        private Sunny.UI.UISymbolButton uiSymbolButton1;
+        private Sunny.UI.UISymbolButton uiSymbolButton2;
     }
 }

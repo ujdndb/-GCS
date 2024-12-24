@@ -11,11 +11,23 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using GCS_Manger.HttpComm;
+using System;
+using System.Text;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading;
+using System.IO;
+using System.Net;
+using GCS_Manger.AdditionalComm;
+
 
 namespace GCS_Manger
 {
     public partial class CommConnect : UIForm
     {
+        
         private MavlinkComm _mavlinkComm;
         private byte[] buffer = new byte[1024];
         private int bytesRead = 0;
@@ -368,6 +380,73 @@ namespace GCS_Manger
             }
         }
 
+      private void AppServerComm_Load()
+        {
+            ////串口初始化
+            //string[] ports = SerialPort.GetPortNames();
+            //cb_AppServerPort.Items.AddRange(ports);
+            //cb_AppServerPort.SelectedIndex = 0;
+            //cb_AppServerBauds.SelectedIndex = 0;
+
+            //cb_AppServerPort.SelectedItem = _config.ConfigRd("AppServer_Serial", "Port");
+            //cb_AppServerBauds.SelectedItem = _config.ConfigRd("AppServer_Serial", "Baud");
+
+
+            //decimal _tempPort;
+            //// TCP预初始化
+            //tb_AppServer_TCPIP.Text = _config.ConfigRd("AppServer_Tcp", "ServerIP");
+            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Tcp", "ServerPort"), out _tempPort)) tb_AppServer_TCPPort.Text = _tempPort.ToString();
+            //// UDP预初始化
+            //tb_AppServer_UDPLocalIP.Text = _config.ConfigRd("AppServer_Udp", "LocalIP");
+            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Udp", "LocalPort"), out _tempPort)) tb_AppServer_UDPLocalPort.Text = _tempPort.ToString();
+            //tb_AppServer_UDPAimIP.Text = _config.ConfigRd("AppServer_Udp", "RemoteIP");
+            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Udp", "RemotePort"), out _tempPort)) tb_AppServer_UDPAimPort.Text = _tempPort.ToString();
+
+            //cb_AppServerType.SelectedIndex = (int)_mavlinkComm.AppServer.LinkType;
+
+            //if (_mavlinkComm.AppServer.ConnStatus)        //处于连接状态
+            //{
+            //    cb_AppServerType.Enabled = false;
+            //    bt_AppServerConnect.Text = "连接成功";
+            //    bt_AppServerConnect.FillColor = Color.FromArgb(80, 160, 255);
+            //    bt_AppServerConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+            //    switch ((int)_mavlinkComm.AppServer.LinkType)
+            //    {
+            //        case 0:     // 串口
+            //            {
+            //                cb_AppServerPort.SelectedIndex = cb_uavSerialPort.FindStringExact(_mavlinkComm.AppServer.PortName);
+            //                cb_AppServerBauds.Text = _mavlinkComm.AppServer.BaudRate.ToString();
+
+            //            }
+            //            break;
+            //        case 1:     // tcp
+            //            {
+            //                tb_AppServer_TCPIP.Text = _mavlinkComm.AppServer.TcpRemoteIp;
+            //                tb_AppServer_TCPPort.Text = _mavlinkComm.AppServer.TcpRemotePort.ToString();
+            //            }
+            //            break;
+            //        case 2:     // udp
+            //            {
+            //                tb_AppServer_UDPLocalIP.Text = _mavlinkComm.AppServer.UdpLocalIp;
+            //                tb_AppServer_UDPLocalPort.Text = _mavlinkComm.AppServer.UdpLocalPort.ToString();
+            //                tb_AppServer_UDPAimIP.Text = _mavlinkComm.AppServer.UdpRemoteIp;
+            //                tb_AppServer_UDPAimPort.Text = _mavlinkComm.AppServer.UdpRemotePort.ToString();
+            //            }
+            //            break;
+            //        default:
+            //            break;
+            //    }
+            //}
+            //else
+            //{
+            //    bt_AppServerConnect.FillColor = Color.FromArgb(0, 84, 140);
+            //    bt_AppServerConnect.FillColor2 = Color.Black;
+            //    bt_AppServerConnect.Text = "连 接";
+            //}
+        }
+       
+
         /****************************************通讯配置******************************/
 
         //飞控连接类型
@@ -446,6 +525,22 @@ namespace GCS_Manger
                     break;
                 case 2:
                     Tab_Rtk.SelectedTab = rtkUdp;
+                    break;
+            }
+        }
+        //App服务器连接类型
+        private void cb_AppServerType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (cb_AppServerType.SelectedIndex)
+            {
+                case 0:
+                    tb_AppServerConnect.SelectedTab = AppServer_COM;
+                    break;
+                case 1:
+                    tb_AppServerConnect.SelectedTab = AppServer_TCP;
+                    break;
+                case 2:
+                    tb_AppServerConnect.SelectedTab = AppServer_UDP;
                     break;
             }
         }
@@ -921,6 +1016,26 @@ namespace GCS_Manger
 
         }
 
+        private void cb_AppServerPort_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
+        }
+
+        private async void uiSymbolButton1_Click(object sender, EventArgs e)
+        {
+            //AppCommunicationManager appCommunicationManager = new AppCommunicationManager();
+            //appCommunicationManager.Start();
+
+            AdditionalCommunicationManager additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
+            await additionalCommunicationManager.ConnectAppAsync("ws://192.168.1.106:8080/");
+
+
+        }
+
+        private void uiSymbolButton2_Click(object sender, EventArgs e)
+        {
+            AdditionalCommunicationManager additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
+            additionalCommunicationManager.ConnectCabinet("COM4", 9600);
+        }
     }
 }
