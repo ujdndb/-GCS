@@ -64,7 +64,8 @@ namespace GCS_Manger
                         var row = dgv_droneData.Rows[rowIndex];
                         row.Cells[0].Value = drone.Key;
                         row.Cells[1].Value = Flymode(drone.Value.Heartbeat.custom_mode);
-                        row.Cells[2].Value = drone.Value.GpsRawInt.alt.ToString("F2");
+                        //row.Cells[2].Value = drone.Value.GpsRawInt.alt.ToString("F2");
+                        row.Cells[2].Value = drone.Value.Altitude.altitude_relative.ToString("F2");//修复高度显示
                         row.Cells[3].Value = Locationmode(drone.Value.GpsRawInt.fix_type);
                     }
                     else

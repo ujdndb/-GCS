@@ -134,7 +134,7 @@ namespace GCS_Manger
                 lb_yaw.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.yaw * (180.0f / Math.PI)).ToString("F2");
                 lb_pitch.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.pitch * (180.0f / Math.PI)).ToString("F2");
                 lb_roll.Text = (_mavlinkComm.PX4.DroneStates[_ID].Attitude.roll * (180.0f / Math.PI)).ToString("F2");
-                lb_alt.Text = _mavlinkComm.PX4.DroneStates[_ID].Altitude.altitude_relative.ToString("F2");
+                lb_alt.Text = _mavlinkComm.PX4.DroneStates[_ID].Altitude.altitude_relative.ToString("F2");//修复高度显示
                 lb_vet.Text = _mavlinkComm.PX4.DroneStates[_ID].VFRHUD.groundspeed.ToString("F2");
                 lb_GpsStar.Text = _mavlinkComm.PX4.DroneStates[_ID].GpsRawInt.satellites_visible.ToString();
 
@@ -161,7 +161,7 @@ namespace GCS_Manger
 
                 //for test
                 lb_test.Text = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq.ToString(); //任务序号
-                MessageAppSend.A = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq;
+                //MessageAppSend.A = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq;
 
                 if (isArmed == 1)
                 {

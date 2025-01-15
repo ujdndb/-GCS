@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using GCS_Manger.AdditionalCMD;
 
 namespace GCS_Manger
 {
@@ -192,6 +193,38 @@ namespace GCS_Manger
 
         }
 
+  
 
+ 
+
+        private void bt_BoxRelease_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = AddSetCMD.SetActuator(CMD_ID, 0, -1f);
+            _mavlinkComm.PX4.Send(packet);
+
+        }
+
+        private void bt_BoxLock_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet = AddSetCMD.SetActuator(CMD_ID, 0, 1f);
+            _mavlinkComm.PX4.Send(packet);
+        }
+
+        private void bt_DeliverStart_Click(object sender, EventArgs e)
+        {
+            Form1.IsTips = true;
+            byte[] packet;
+            //夹取餐盒
+            packet = AddSetCMD.SetActuator(CMD_ID, 0, -1f);
+            _mavlinkComm.PX4.Send(packet);
+            //切换任务模式
+            packet = SetCMD.FlyMode(CMD_ID, 0, "Mission");
+            _mavlinkComm.PX4.Send(packet);
+            //解锁
+            packet = SetCMD.Arm(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+        }
     }
 }

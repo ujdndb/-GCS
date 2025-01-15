@@ -68,6 +68,7 @@
             this.lb_flyMode = new Sunny.UI.UILabel();
             this.uiLabel1 = new Sunny.UI.UILabel();
             this.panel_HUD = new System.Windows.Forms.Panel();
+            this.uiLabel2 = new Sunny.UI.UILabel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_logo)).BeginInit();
             this.panel_Map.SuspendLayout();
@@ -334,6 +335,7 @@
             // 
             this.gp_DroneStates.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.gp_DroneStates.Controls.Add(this.uiLabel2);
             this.gp_DroneStates.Controls.Add(this.lb_test);
             this.gp_DroneStates.Controls.Add(this.lb_DroneId);
             this.gp_DroneStates.Controls.Add(this.lb_GpsStar);
@@ -369,7 +371,7 @@
             this.lb_test.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
             this.lb_test.Location = new System.Drawing.Point(88, 84);
             this.lb_test.Name = "lb_test";
-            this.lb_test.Size = new System.Drawing.Size(161, 23);
+            this.lb_test.Size = new System.Drawing.Size(86, 23);
             this.lb_test.TabIndex = 18;
             this.lb_test.Text = "-";
             this.lb_test.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -554,7 +556,7 @@
             // 
             this.lb_lockStates.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lb_lockStates.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.lb_lockStates.Location = new System.Drawing.Point(88, 59);
+            this.lb_lockStates.Location = new System.Drawing.Point(88, 52);
             this.lb_lockStates.Name = "lb_lockStates";
             this.lb_lockStates.Size = new System.Drawing.Size(86, 23);
             this.lb_lockStates.TabIndex = 3;
@@ -565,7 +567,7 @@
             // 
             this.uiLabel3.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel3.Location = new System.Drawing.Point(6, 59);
+            this.uiLabel3.Location = new System.Drawing.Point(6, 52);
             this.uiLabel3.Name = "uiLabel3";
             this.uiLabel3.Size = new System.Drawing.Size(100, 23);
             this.uiLabel3.TabIndex = 2;
@@ -576,7 +578,7 @@
             // 
             this.lb_flyMode.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lb_flyMode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.lb_flyMode.Location = new System.Drawing.Point(256, 59);
+            this.lb_flyMode.Location = new System.Drawing.Point(256, 52);
             this.lb_flyMode.Name = "lb_flyMode";
             this.lb_flyMode.Size = new System.Drawing.Size(103, 23);
             this.lb_flyMode.TabIndex = 1;
@@ -587,7 +589,7 @@
             // 
             this.uiLabel1.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLabel1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel1.Location = new System.Drawing.Point(178, 59);
+            this.uiLabel1.Location = new System.Drawing.Point(178, 52);
             this.uiLabel1.Name = "uiLabel1";
             this.uiLabel1.Size = new System.Drawing.Size(100, 23);
             this.uiLabel1.TabIndex = 0;
@@ -604,11 +606,24 @@
             this.panel_HUD.Size = new System.Drawing.Size(361, 318);
             this.panel_HUD.TabIndex = 15;
             // 
+            // uiLabel2
+            // 
+            this.uiLabel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel2.Location = new System.Drawing.Point(6, 80);
+            this.uiLabel2.Name = "uiLabel2";
+            this.uiLabel2.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel2.TabIndex = 21;
+            this.uiLabel2.Text = "任务编号：";
+            this.uiLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // Form1
             // 
+            this.AllowDrop = true;
             this.AllowShowTitle = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(1920, 800);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel_Map);
@@ -673,6 +688,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TextBox txtOutput;
         private Sunny.UI.UILabel lb_test;
+        private Sunny.UI.UILabel uiLabel2;
     }
 }
 

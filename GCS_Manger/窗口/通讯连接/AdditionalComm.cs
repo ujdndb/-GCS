@@ -1,10 +1,12 @@
 ﻿using System;
 using System.IO.Ports;
+using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using GCS_Manger.AdditionalCMD;
 using GCS_Mavlink_Comm;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -13,8 +15,8 @@ namespace GCS_Manger.AdditionalComm
     public class AdditionalCommunicationManager
     {
         private MavlinkComm _mavlinkComm;
-        private readonly ClientWebSocket _webSocket;
-        private readonly SerialPort _serialPort;
+        public  readonly ClientWebSocket _webSocket;
+        public  readonly SerialPort _serialPort;
         private readonly CancellationTokenSource _webSocketCts;
         private readonly CancellationTokenSource _serialPortCts;
         private MsgSendToApp _msgSendToApp;
@@ -34,11 +36,13 @@ namespace GCS_Manger.AdditionalComm
             _msgReceiveFromApp = new MsgReceiveFromApp();
             _msgSendToCabinet = new MsgSendToCabinet();
             _msgReceiveFromCabinet = new MsgReceiveFromCabinet();
+            _ = Task.Run(CheckFlag);
         }
 
         // 连接 APP 的方法
         public async Task ConnectAppAsync(string webSocketUri)
         {
+           
             try
             {
                 if (_webSocket.State != WebSocketState.Open)
@@ -62,6 +66,7 @@ namespace GCS_Manger.AdditionalComm
             if (_webSocket.State == WebSocketState.Open)
             {
                 await _webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", CancellationToken.None);
+
             }
             Console.WriteLine("与 APP 的连接已断开。");
         }
@@ -155,16 +160,38 @@ namespace GCS_Manger.AdditionalComm
         private void HandleMsgReceiveFromApp(MsgReceiveFromApp message)
         {
             _msgReceiveFromApp = message;
+          
             if (message.TakeOff)
             {
                 Console.WriteLine(message.TakeOff);
+                Console.WriteLine($"From App: TakeOff {message.TakeOff}");
                 // 控制飞控起飞逻辑
+                if(_msgReceiveFromCabinet.LandAvailable && !_msgSendToApp.Flying)
+                {
+                    byte[] packet;
+                    const int CMD_ID = 0;
+                    //夹取餐盒
+                    packet = AddSetCMD.SetActuator(CMD_ID, 0, -1f);
+                    _mavlinkComm.PX4.Send(packet);
+                    //切换任务模式
+                    packet = SetCMD.FlyMode(CMD_ID, 0, "Mission");
+                    _mavlinkComm.PX4.Send(packet);
+                    //解锁
+                    packet = SetCMD.Arm(CMD_ID, 0);
+                    _mavlinkComm.PX4.Send(packet);
+                    Console.WriteLine("Take Off");
+                }
+                else
+                {
+                    Console.WriteLine($"Take Off error\n LandAvailable {_msgReceiveFromCabinet.LandAvailable}\n Flying {_msgSendToApp.Flying}");
+                }
             }
         }
         // 处理送往 APP 的消息
         private void HandleMsgSendToApp()
         {
 
+            _msgSendToApp.Lon = _mavlinkComm.PX4.DroneStates[1].GpsRawInt.lon;  
             _msgSendToApp.Lat = _mavlinkComm.PX4.DroneStates[1].GpsRawInt.lat;  
 
 
@@ -178,7 +205,7 @@ namespace GCS_Manger.AdditionalComm
                 {
                     if (_serialPort.IsOpen)
                     {
-                        HandleMsgSendTocCabinet();
+                        HandleMsgSendToCabinet();
                         var json = System.Text.Json.JsonSerializer.Serialize(_msgSendToCabinet);
                         _serialPort.WriteLine(json);
                     }
@@ -206,7 +233,7 @@ namespace GCS_Manger.AdditionalComm
         // 处理来自机柜的消息
         private void HandleCabinetMessage(MsgReceiveFromCabinet message)
         {
-            Console.WriteLine(message.LandAvailable);
+            Console.WriteLine($"From Cabinet: LandAvailable {message.LandAvailable}");
 
             if (message.LandAvailable)
             {
@@ -216,33 +243,80 @@ namespace GCS_Manger.AdditionalComm
 
         // 处理送往机柜的消息
 
-        private void HandleMsgSendTocCabinet()
+        private void HandleMsgSendToCabinet()
         {
-
+            const int _ID = 1;
+            if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq == 3) //任务序号执行到餐柜点
+            {
+                _msgSendToCabinet.Delivered = true; 
+                _msgSendToApp.Delivered = true ;
+            }
+            else
+            {
+                _msgSendToCabinet.Delivered = false;
+                _msgSendToApp.Delivered = false;
+            }
         }
-        // 数据结构
+
+        //检测线程
+        private async Task CheckFlag()
+        {
+            const int _ID = 1;
+            while (true)
+            {
+                if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq == 5) //任务序号执行到起点
+                {
+                    _msgSendToCabinet.Delivered = true;
+                }
+                else
+                {
+                    _msgSendToCabinet.Delivered = false;
+                }
+                if (_msgReceiveFromCabinet.LandAvailable && !_msgSendToApp.Flying)//可送餐标志位判断
+                {
+                    _msgSendToApp.DeliverAvailable = true;  
+                }
+                else
+                {
+                    _msgSendToApp.DeliverAvailable = false;
+                }
+                if (_mavlinkComm.PX4.DroneStates[_ID].VFRHUD.throttle != 0)//飞行标志位判断
+                {
+                    _msgSendToApp.Flying = true;   
+                }
+                else
+                {
+                    _msgSendToApp.Flying = false;
+                }
+
+            }
+           
+        }
+        /***********数据结构************/
+
+        //送往App服务器的消息
         private class MsgSendToApp
         {
-            public int Lat { get; set; }
-            public int Lon { get; set; }
-            public bool Delivered { get; set; }
-            public bool DeliverAvailable { get; set; }
-            public bool Flying { get; set; }
+            public int Lon { get; set; }//精度
+            public int Lat { get; set; } //纬度
+            public bool Delivered { get; set; }//已送达
+            public bool DeliverAvailable { get; set; }//可送餐
+            public bool Flying { get; set; }//正在飞行
         }
-
+        //从App服务器接收的消息
         private class MsgReceiveFromApp
         {
-            public bool TakeOff { get; set; }
+            public bool TakeOff { get; set; }//起飞
         }
-
+        //送往餐柜的消息
         private class MsgSendToCabinet
         {
-            public bool Delivered { get; set; }
+            public bool Delivered { get; set; }//已送达
         }
-
+        //从餐柜接收的消息
         private class MsgReceiveFromCabinet
         {
-            public bool LandAvailable { get; set; }
+            public bool LandAvailable { get; set; }//可降落
         }
     }
 

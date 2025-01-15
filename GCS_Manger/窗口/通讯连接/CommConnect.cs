@@ -21,6 +21,7 @@ using System.Threading;
 using System.IO;
 using System.Net;
 using GCS_Manger.AdditionalComm;
+using System.Net.WebSockets;
 
 
 namespace GCS_Manger
@@ -33,11 +34,14 @@ namespace GCS_Manger
         private int bytesRead = 0;
         //保存配置信息
         private Config _config = new Config(Directory.GetCurrentDirectory() + "\\data\\Config\\", "Comm.ini");
+        AdditionalCommunicationManager _additionalCommunicationManager;
+        
         public CommConnect(MavlinkComm mavlinkComm)
         {
             this.AutoScaleMode = AutoScaleMode.Dpi;
             InitializeComponent();
             _mavlinkComm = mavlinkComm;
+            _additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
         }
 
         private void CommConnect_Load(object sender, EventArgs e)
@@ -53,6 +57,8 @@ namespace GCS_Manger
             OffboardComm_Load();
             RTKComm_Load();
             RTK_Load();
+            AppServerComm_Load();
+            CabinetComm_Load();
         }
 
         /*******************************************初始化函数******************************/
@@ -380,73 +386,39 @@ namespace GCS_Manger
             }
         }
 
-      private void AppServerComm_Load()
+        private void AppServerComm_Load()
         {
-            ////串口初始化
-            //string[] ports = SerialPort.GetPortNames();
-            //cb_AppServerPort.Items.AddRange(ports);
-            //cb_AppServerPort.SelectedIndex = 0;
-            //cb_AppServerBauds.SelectedIndex = 0;
+            tb_App_URL.Text = _config.ConfigRd("AppServer_WS", "URL");
 
-            //cb_AppServerPort.SelectedItem = _config.ConfigRd("AppServer_Serial", "Port");
-            //cb_AppServerBauds.SelectedItem = _config.ConfigRd("AppServer_Serial", "Baud");
+            if (_additionalCommunicationManager._webSocket.State == WebSocketState.Open) //处于连接状态 状态信息待定
+            {
+                bt_AppConnect.Text = "连接成功";
+                bt_AppConnect.FillColor = Color.FromArgb(80, 160, 255);
+                bt_AppConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                //tb_App_URL.Text = _additionalCommunicationManager._webSocket.Options.//获取URL，接口待寻找
 
-
-            //decimal _tempPort;
-            //// TCP预初始化
-            //tb_AppServer_TCPIP.Text = _config.ConfigRd("AppServer_Tcp", "ServerIP");
-            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Tcp", "ServerPort"), out _tempPort)) tb_AppServer_TCPPort.Text = _tempPort.ToString();
-            //// UDP预初始化
-            //tb_AppServer_UDPLocalIP.Text = _config.ConfigRd("AppServer_Udp", "LocalIP");
-            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Udp", "LocalPort"), out _tempPort)) tb_AppServer_UDPLocalPort.Text = _tempPort.ToString();
-            //tb_AppServer_UDPAimIP.Text = _config.ConfigRd("AppServer_Udp", "RemoteIP");
-            //if (Decimal.TryParse(_config.ConfigRd("AppServer_Udp", "RemotePort"), out _tempPort)) tb_AppServer_UDPAimPort.Text = _tempPort.ToString();
-
-            //cb_AppServerType.SelectedIndex = (int)_mavlinkComm.AppServer.LinkType;
-
-            //if (_mavlinkComm.AppServer.ConnStatus)        //处于连接状态
-            //{
-            //    cb_AppServerType.Enabled = false;
-            //    bt_AppServerConnect.Text = "连接成功";
-            //    bt_AppServerConnect.FillColor = Color.FromArgb(80, 160, 255);
-            //    bt_AppServerConnect.FillColor2 = Color.FromArgb(80, 160, 255);
-
-            //    switch ((int)_mavlinkComm.AppServer.LinkType)
-            //    {
-            //        case 0:     // 串口
-            //            {
-            //                cb_AppServerPort.SelectedIndex = cb_uavSerialPort.FindStringExact(_mavlinkComm.AppServer.PortName);
-            //                cb_AppServerBauds.Text = _mavlinkComm.AppServer.BaudRate.ToString();
-
-            //            }
-            //            break;
-            //        case 1:     // tcp
-            //            {
-            //                tb_AppServer_TCPIP.Text = _mavlinkComm.AppServer.TcpRemoteIp;
-            //                tb_AppServer_TCPPort.Text = _mavlinkComm.AppServer.TcpRemotePort.ToString();
-            //            }
-            //            break;
-            //        case 2:     // udp
-            //            {
-            //                tb_AppServer_UDPLocalIP.Text = _mavlinkComm.AppServer.UdpLocalIp;
-            //                tb_AppServer_UDPLocalPort.Text = _mavlinkComm.AppServer.UdpLocalPort.ToString();
-            //                tb_AppServer_UDPAimIP.Text = _mavlinkComm.AppServer.UdpRemoteIp;
-            //                tb_AppServer_UDPAimPort.Text = _mavlinkComm.AppServer.UdpRemotePort.ToString();
-            //            }
-            //            break;
-            //        default:
-            //            break;
-            //    }
-            //}
-            //else
-            //{
-            //    bt_AppServerConnect.FillColor = Color.FromArgb(0, 84, 140);
-            //    bt_AppServerConnect.FillColor2 = Color.Black;
-            //    bt_AppServerConnect.Text = "连 接";
-            //}
+            }
+            else
+            {
+                bt_AppConnect.FillColor = Color.FromArgb(0, 84, 140);
+                bt_AppConnect.FillColor2 = Color.Black;
+                bt_AppConnect.Text = "连 接";
+            }
         }
        
+        private void CabinetComm_Load()
+        {
+            //串口初始化
+            cb_ConnectType.SelectedIndex = 0;
+            string[] ports = SerialPort.GetPortNames();
+            cb_CabinetPort.Items.AddRange(ports);
+            cb_CabinetPort.SelectedIndex = 0;
+            cb_CabinetBaud.SelectedIndex = 0;
 
+            cb_CabinetPort.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Port");
+            cb_CabinetBaud.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Baud");
+
+        }
         /****************************************通讯配置******************************/
 
         //飞控连接类型
@@ -528,23 +500,7 @@ namespace GCS_Manger
                     break;
             }
         }
-        //App服务器连接类型
-        private void cb_AppServerType_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            switch (cb_AppServerType.SelectedIndex)
-            {
-                case 0:
-                    tb_AppServerConnect.SelectedTab = AppServer_COM;
-                    break;
-                case 1:
-                    tb_AppServerConnect.SelectedTab = AppServer_TCP;
-                    break;
-                case 2:
-                    tb_AppServerConnect.SelectedTab = AppServer_UDP;
-                    break;
-            }
-        }
-        //飞控连接
+        
         private void bt_PX4Connect_Click(object sender, EventArgs e)
         {
             try
@@ -908,7 +864,80 @@ namespace GCS_Manger
                 MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        //连接App服务器
+        private async void bt_AppConnect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_additionalCommunicationManager._webSocket.State == WebSocketState.Open)//若已经连接，再点击按钮则断开重连
+                {
+                    //tb_App_URL.Enabled = true;
+                    //await _additionalCommunicationManager.DisconnectAppAsync(); //断开连接不可用，可能需要重新调整类的架构
+                    //bt_AppConnect.FillColor = Color.FromArgb(0, 84, 140);
+                    //bt_AppConnect.FillColor2 = Color.Black;
+                    //bt_AppConnect.Text = "连接";
+                    return;
+                }
+                else
+                {
+                    await _additionalCommunicationManager.ConnectAppAsync(tb_App_URL.Text);
+                    if (_additionalCommunicationManager._webSocket.State == WebSocketState.Open)//状态待定，需要测试
+                    {
+                        tb_App_URL.Enabled = false;
+                        bt_AppConnect.Text = "连接成功";
+                        bt_AppConnect.FillColor = Color.FromArgb(80, 160, 255);
+                        bt_AppConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                     
+                        _config.ConfigWr("AppServer_WS", "URL", tb_App_URL.Text);   // 配置记录
+                    }
+                           
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
+        }
+
+        //连接机柜
+        private void bt_CabinetConnect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_additionalCommunicationManager._serialPort.IsOpen)
+                {
+                    
+                    //_additionalCommunicationManager.DisconnectCabinet(); //断联有问题
+                    //bt_CabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
+                    //bt_CabinetConnect.FillColor2 = Color.Black;
+                    //bt_CabinetConnect.Text = "连接";
+                    return;
+
+                }
+                else
+                {
+                    _additionalCommunicationManager.ConnectCabinet(cb_CabinetPort.Text, cb_CabinetBaud.Text.ToInt());
+                    if (_additionalCommunicationManager._serialPort.IsOpen)
+                    {
+
+                        
+                        cb_CabinetPort.Enabled = false;
+                        cb_CabinetBaud.Enabled = false;
+                        bt_CabinetConnect.Text = "连接成功";
+                        bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                        bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                        _config.ConfigWr("Cabinet_Serial", "Port", cb_CabinetPort.Text);   // 配置记录
+                        _config.ConfigWr("Cabinet_Serial", "Baud", cb_CabinetBaud.Text);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         /***************************************时钟刷新******************************/
         private MilliTimer _milliTimer = new MilliTimer();
         private void TimerTick(object sender, EventArgs e)                      // 时钟刷新
@@ -1016,26 +1045,6 @@ namespace GCS_Manger
 
         }
 
-        private void cb_AppServerPort_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private async void uiSymbolButton1_Click(object sender, EventArgs e)
-        {
-            //AppCommunicationManager appCommunicationManager = new AppCommunicationManager();
-            //appCommunicationManager.Start();
-
-            AdditionalCommunicationManager additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
-            await additionalCommunicationManager.ConnectAppAsync("ws://192.168.1.106:8080/");
-
-
-        }
-
-        private void uiSymbolButton2_Click(object sender, EventArgs e)
-        {
-            AdditionalCommunicationManager additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
-            additionalCommunicationManager.ConnectCabinet("COM4", 9600);
-        }
+      
     }
 }
