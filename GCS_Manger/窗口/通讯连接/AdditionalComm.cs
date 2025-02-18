@@ -4,8 +4,10 @@ using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using GCS_Manger.AdditionalCMD;
 using GCS_Mavlink_Comm;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -16,27 +18,28 @@ namespace GCS_Manger.AdditionalComm
     {
         private MavlinkComm _mavlinkComm;
         public  readonly ClientWebSocket _webSocket;
-        public  readonly SerialPort _serialPort;
+        public  readonly TcpClient _tcpClient;
+        private NetworkStream _networkStream;
         private readonly CancellationTokenSource _webSocketCts;
-        private readonly CancellationTokenSource _serialPortCts;
+        private readonly CancellationTokenSource _tcpCts;
         private MsgSendToApp _msgSendToApp;
         private MsgReceiveFromApp _msgReceiveFromApp;
         private MsgSendToCabinet _msgSendToCabinet;
         private MsgReceiveFromCabinet _msgReceiveFromCabinet;
 
-
+        //构造函数
         public AdditionalCommunicationManager(MavlinkComm mavlinkComm)
         {
             _mavlinkComm = mavlinkComm;
             _webSocket = new ClientWebSocket();
-            _serialPort = new SerialPort();
+            _tcpClient = new TcpClient();
             _webSocketCts = new CancellationTokenSource();
-            _serialPortCts = new CancellationTokenSource();
+            _tcpCts = new CancellationTokenSource();
             _msgSendToApp = new MsgSendToApp();
             _msgReceiveFromApp = new MsgReceiveFromApp();
             _msgSendToCabinet = new MsgSendToCabinet();
             _msgReceiveFromCabinet = new MsgReceiveFromCabinet();
-            _ = Task.Run(CheckFlag);
+            _ = Task.Run(DeliverFlightControl);//启动送餐控制线程
         }
 
         // 连接 APP 的方法
@@ -49,7 +52,7 @@ namespace GCS_Manger.AdditionalComm
                 {
                     await _webSocket.ConnectAsync(new Uri(webSocketUri), _webSocketCts.Token);
                     _ = Task.Run(ReceiveMsgFromAppAsync); // 启动接收消息线程
-                    _ = Task.Run(SendMsgToAppAsync); // 启动接收消息线程
+                    _ = Task.Run(SendMsgToAppAsync); // 启动发送消息线程
                     Console.WriteLine("成功连接到 APP。");
                 }
             }
@@ -72,17 +75,15 @@ namespace GCS_Manger.AdditionalComm
         }
 
         // 连接机柜的方法
-        public void ConnectCabinet(string serialPortName, int baudRate)
+        public async Task ConnectCabinetAsync(string ip, int port)
         {
             try
             {
-                if (!_serialPort.IsOpen)
+                if (!_tcpClient.Connected)
                 {
-                    _serialPort.PortName = serialPortName;
-                    _serialPort.BaudRate = baudRate;
-                    _serialPort.DataReceived += OnSerialDataReceived;
-                    _serialPort.Open();
-                    _ = Task.Run(SendMsgToCabinetAsync);
+                    await _tcpClient.ConnectAsync(ip, port);
+                    _networkStream = _tcpClient.GetStream();
+                    _ = Task.Run(ReceiveCabinetMessagesAsync);
                     Console.WriteLine("成功连接到机柜。");
                 }
             }
@@ -95,10 +96,11 @@ namespace GCS_Manger.AdditionalComm
         // 断开与机柜的连接
         public void DisconnectCabinet()
         {
-            _serialPortCts.Cancel();
-            if (_serialPort.IsOpen)
+            _tcpCts.Cancel();
+            if (_tcpClient.Connected)
             {
-                _serialPort.Close();
+                _networkStream?.Close();
+                _tcpClient.Close();
             }
             Console.WriteLine("与机柜的连接已断开。");
         }
@@ -137,15 +139,16 @@ namespace GCS_Manger.AdditionalComm
                     var result = await _webSocket.ReceiveAsync(new ArraySegment<byte>(buffer), _webSocketCts.Token);
                     if (result.MessageType == WebSocketMessageType.Text)
                     {
-
                         var messageJson = Encoding.UTF8.GetString(buffer, 0, result.Count);
                         // 检查是否是 JSON 格式
                         if (!messageJson.TrimStart().StartsWith("{"))
                         {
                             Console.WriteLine("Received invalid JSON format.");
+                            Console.WriteLine(messageJson);
                             continue;
                         }
                         var message = System.Text.Json.JsonSerializer.Deserialize<MsgReceiveFromApp>(messageJson);
+                        _msgReceiveFromApp = message;
                         HandleMsgReceiveFromApp(message);
                     }
                 }
@@ -156,18 +159,124 @@ namespace GCS_Manger.AdditionalComm
             }
         }
 
-        // 处理来自 APP 的消息
+        // 处理来自 APP 的消息（未使用）
         private void HandleMsgReceiveFromApp(MsgReceiveFromApp message)
         {
-            _msgReceiveFromApp = message;
-          
-            if (message.TakeOff)
+           
+        }
+        // 处理送往 APP 的消息（未使用）
+        private void HandleMsgSendToApp()
+        {
+
+        }
+        // 发送信息到机柜
+        private async Task SendMsgToCabinetAsync()
+        {
+            if (_tcpClient.Connected)
             {
-                Console.WriteLine(message.TakeOff);
-                Console.WriteLine($"From App: TakeOff {message.TakeOff}");
-                // 控制飞控起飞逻辑
-                if(_msgReceiveFromCabinet.LandAvailable && !_msgSendToApp.Flying)
+                try
                 {
+                    HandleMsgSendToCabinet();
+                    var json = System.Text.Json.JsonSerializer.Serialize(_msgSendToCabinet);
+                    byte[] data = Encoding.UTF8.GetBytes(json);
+                    await _networkStream.WriteAsync(data, 0, data.Length);
+                    Console.WriteLine($"发送到机柜: {json}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"发送数据到机柜失败: {ex.Message}");
+                }
+            }
+            else
+            {
+                Console.WriteLine("无法发送数据，机柜未连接！");
+            }
+        }
+
+        // 接收机柜的信息
+        private async Task ReceiveCabinetMessagesAsync()
+        {
+            byte[] buffer = new byte[1024];
+            while (!_tcpCts.Token.IsCancellationRequested)
+            {
+                try
+                {
+                    int bytesRead = await _networkStream.ReadAsync(buffer, 0, buffer.Length, _tcpCts.Token);
+                    if (bytesRead > 0)
+                    {
+                        string messageJson = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+                        var message = JsonSerializer.Deserialize<MsgReceiveFromCabinet>(messageJson);
+                        HandleCabinetMessage(message);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"TCP 接收数据错误: {ex.Message}");
+                    break;
+                }
+            }
+        }
+        //private void OnSerialDataReceived(object sender, SerialDataReceivedEventArgs e)
+        //{
+        //    var data = _serialPort.ReadLine();
+        //    var message = System.Text.Json.JsonSerializer.Deserialize<MsgReceiveFromCabinet>(data);
+        //    HandleCabinetMessage(message);
+        //}
+
+        // 处理来自机柜的消息（未使用）
+        private void HandleCabinetMessage(MsgReceiveFromCabinet message)
+        {
+            
+        }
+
+        // 处理送往机柜的消息(未使用)
+
+        private void HandleMsgSendToCabinet()
+        {
+            
+        }
+
+        //送餐控制线程（在构造函数中启动）
+        private async Task DeliverFlightControl()
+        {
+            const int _ID = 1;
+            while (true)
+            {
+                // 发往APP
+                _msgSendToApp.Lon = _mavlinkComm.PX4.DroneStates[_ID].GlobalPositionInt.lon;
+                _msgSendToApp.Lat = _mavlinkComm.PX4.DroneStates[_ID].GlobalPositionInt.lat;
+                _msgSendToApp.BoxState = _msgReceiveFromCabinet.BoxState;
+                if (_webSocket.State == WebSocketState.Open && _tcpClient.Connected && !_msgSendToApp.Flying)//（APP）可送餐标志位判：连接状态正常，不在飞行
+                {
+                    _msgSendToApp.DeliverAvailable = true;
+                }
+                else
+                {
+                    _msgSendToApp.DeliverAvailable = false;
+                }
+                if (_mavlinkComm.PX4.DroneStates[_ID].VFRHUD.throttle != 0)//（APP）飞行状态标志位判断
+                {
+                    _msgSendToApp.Flying = true;
+                }
+                else
+                {
+                    _msgSendToApp.Flying = false;
+                }
+                //发往餐柜
+                if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq >= 2) // （餐柜）申请降落标志位判断：任务序号执行机柜上方
+                {
+                    _msgSendToCabinet.LandApply = true;
+                    await SendMsgToCabinetAsync();
+                }
+                else
+                {
+                    _msgSendToCabinet.LandApply = false;
+                }
+                //发往无人机
+                if (_msgReceiveFromApp.TakeOff && _mavlinkComm.PX4.DroneStates[_ID].VFRHUD.throttle == 0)// 起飞指令：收到APP指令且油门为0
+                {
+                    Console.WriteLine($"From App: TakeOff {_msgReceiveFromApp.TakeOff}");
+                    // 控制飞控起飞逻辑
                     byte[] packet;
                     const int CMD_ID = 0;
                     //夹取餐盒
@@ -181,114 +290,14 @@ namespace GCS_Manger.AdditionalComm
                     _mavlinkComm.PX4.Send(packet);
                     Console.WriteLine("Take Off");
                 }
-                else
+                if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq >= 3 && !_msgReceiveFromCabinet.LandAvailable)// 返航指令：到达任务点且未收到机柜指令
                 {
-                    Console.WriteLine($"Take Off error\n LandAvailable {_msgReceiveFromCabinet.LandAvailable}\n Flying {_msgSendToApp.Flying}");
+                    byte[] packet;
+                    const int CMD_ID = 0;
+                    //返航
+                    packet = SetCMD.Return(CMD_ID, 0);
+                    _mavlinkComm.PX4.Send(packet);
                 }
-            }
-        }
-        // 处理送往 APP 的消息
-        private void HandleMsgSendToApp()
-        {
-
-            _msgSendToApp.Lon = _mavlinkComm.PX4.DroneStates[1].GpsRawInt.lon;  
-            _msgSendToApp.Lat = _mavlinkComm.PX4.DroneStates[1].GpsRawInt.lat;  
-
-
-        }
-        // 发送信息到机柜
-        private async Task SendMsgToCabinetAsync()
-        {
-            while (!_serialPortCts.Token.IsCancellationRequested)
-            {
-                try
-                {
-                    if (_serialPort.IsOpen)
-                    {
-                        HandleMsgSendToCabinet();
-                        var json = System.Text.Json.JsonSerializer.Serialize(_msgSendToCabinet);
-                        _serialPort.WriteLine(json);
-                    }
-
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"SeralPort error: {ex.Message}");
-
-                }
-               
-
-            }
-            
-        }
-
-        // 接收机柜的信息
-        private void OnSerialDataReceived(object sender, SerialDataReceivedEventArgs e)
-        {
-            var data = _serialPort.ReadLine();
-            var message = System.Text.Json.JsonSerializer.Deserialize<MsgReceiveFromCabinet>(data);
-            HandleCabinetMessage(message);
-        }
-
-        // 处理来自机柜的消息
-        private void HandleCabinetMessage(MsgReceiveFromCabinet message)
-        {
-            Console.WriteLine($"From Cabinet: LandAvailable {message.LandAvailable}");
-
-            if (message.LandAvailable)
-            {
-                // 控制飞控降落逻辑
-            }
-        }
-
-        // 处理送往机柜的消息
-
-        private void HandleMsgSendToCabinet()
-        {
-            const int _ID = 1;
-            if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq == 3) //任务序号执行到餐柜点
-            {
-                _msgSendToCabinet.Delivered = true; 
-                _msgSendToApp.Delivered = true ;
-            }
-            else
-            {
-                _msgSendToCabinet.Delivered = false;
-                _msgSendToApp.Delivered = false;
-            }
-        }
-
-        //检测线程
-        private async Task CheckFlag()
-        {
-            const int _ID = 1;
-            while (true)
-            {
-                if (_mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq == 5) //任务序号执行到起点
-                {
-                    _msgSendToCabinet.Delivered = true;
-                }
-                else
-                {
-                    _msgSendToCabinet.Delivered = false;
-                }
-                if (_msgReceiveFromCabinet.LandAvailable && !_msgSendToApp.Flying)//可送餐标志位判断
-                {
-                    _msgSendToApp.DeliverAvailable = true;  
-                }
-                else
-                {
-                    _msgSendToApp.DeliverAvailable = false;
-                }
-                if (_mavlinkComm.PX4.DroneStates[_ID].VFRHUD.throttle != 0)//飞行标志位判断
-                {
-                    _msgSendToApp.Flying = true;   
-                }
-                else
-                {
-                    _msgSendToApp.Flying = false;
-                }
-
             }
            
         }
@@ -297,9 +306,9 @@ namespace GCS_Manger.AdditionalComm
         //送往App服务器的消息
         private class MsgSendToApp
         {
-            public int Lon { get; set; }//精度
+            public int Lon { get; set; }//经度
             public int Lat { get; set; } //纬度
-            public bool Delivered { get; set; }//已送达
+            public int BoxState { get; set; }//餐盒状态: 0-未知 1-已存储 2-已取走 
             public bool DeliverAvailable { get; set; }//可送餐
             public bool Flying { get; set; }//正在飞行
         }
@@ -311,12 +320,14 @@ namespace GCS_Manger.AdditionalComm
         //送往餐柜的消息
         private class MsgSendToCabinet
         {
-            public bool Delivered { get; set; }//已送达
+            public bool LandApply{ get; set; }//申请降落
+            
         }
         //从餐柜接收的消息
         private class MsgReceiveFromCabinet
         {
             public bool LandAvailable { get; set; }//可降落
+            public int BoxState { get; set; }//餐盒状态: 0-未知 1-已存储 2-已取走 
         }
     }
 

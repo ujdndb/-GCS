@@ -409,14 +409,19 @@ namespace GCS_Manger
         private void CabinetComm_Load()
         {
             //串口初始化
-            cb_ConnectType.SelectedIndex = 0;
-            string[] ports = SerialPort.GetPortNames();
-            cb_CabinetPort.Items.AddRange(ports);
-            cb_CabinetPort.SelectedIndex = 0;
-            cb_CabinetBaud.SelectedIndex = 0;
+            //cb_ConnectType.SelectedIndex = 0;
+            //string[] ports = SerialPort.GetPortNames();
+            //cb_CabinetPort.Items.AddRange(ports);
+            //cb_CabinetPort.SelectedIndex = 0;
+            //cb_CabinetBaud.SelectedIndex = 0;
 
-            cb_CabinetPort.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Port");
-            cb_CabinetBaud.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Baud");
+            //cb_CabinetPort.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Port");
+            //cb_CabinetBaud.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Baud");
+
+            decimal _tempPort;
+            // TCP预初始化
+            tb_Cabinet_TCPIP.Text = _config.ConfigRd("Cabinet_Tcp", "ServerIP");
+            if (Decimal.TryParse(_config.ConfigRd("Cabinet_Tcp", "ServerPort"), out _tempPort)) tb_Cabinet_TCPPort.Text = _tempPort.ToString();
 
         }
         /****************************************通讯配置******************************/
@@ -901,14 +906,14 @@ namespace GCS_Manger
         }
 
         //连接机柜
-        private void bt_CabinetConnect_Click(object sender, EventArgs e)
+        private async void bt_CabinetConnect_Click(object sender, EventArgs e)
         {
             try
             {
-                if (_additionalCommunicationManager._serialPort.IsOpen)
+                if (_additionalCommunicationManager._tcpClient.Connected)
                 {
                     
-                    //_additionalCommunicationManager.DisconnectCabinet(); //断联有问题
+                    //_additionalCommunicationManager.DisconnectCabinet(); //断联有问题,未修复
                     //bt_CabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
                     //bt_CabinetConnect.FillColor2 = Color.Black;
                     //bt_CabinetConnect.Text = "连接";
@@ -917,19 +922,20 @@ namespace GCS_Manger
                 }
                 else
                 {
-                    _additionalCommunicationManager.ConnectCabinet(cb_CabinetPort.Text, cb_CabinetBaud.Text.ToInt());
-                    if (_additionalCommunicationManager._serialPort.IsOpen)
+                    await _additionalCommunicationManager.ConnectCabinetAsync(tb_Cabinet_TCPIP.Text, tb_Cabinet_TCPPort.Text.ToInt());
+                    if (_additionalCommunicationManager._tcpClient.Connected)
                     {
 
-                        
-                        cb_CabinetPort.Enabled = false;
-                        cb_CabinetBaud.Enabled = false;
+
+                        tb_Cabinet_TCPIP.Enabled = false;
+                        tb_Cabinet_TCPPort.Enabled = false;
                         bt_CabinetConnect.Text = "连接成功";
                         bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
                         bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
 
-                        _config.ConfigWr("Cabinet_Serial", "Port", cb_CabinetPort.Text);   // 配置记录
-                        _config.ConfigWr("Cabinet_Serial", "Baud", cb_CabinetBaud.Text);
+                        _config.ConfigWr("Cabinet_Tcp", "ServerIP", tb_Cabinet_TCPIP.Text);   // 配置记录
+                        _config.ConfigWr("Cabinet_Tcp", "ServerPort", tb_Cabinet_TCPPort.Text);
+
                     }
                 }
             }
@@ -1045,6 +1051,6 @@ namespace GCS_Manger
 
         }
 
-      
+       
     }
 }
