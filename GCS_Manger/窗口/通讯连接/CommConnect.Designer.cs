@@ -190,6 +190,8 @@
             this.uiLabel65 = new Sunny.UI.UILabel();
             this.uiLabel66 = new Sunny.UI.UILabel();
             this.uiLabel67 = new Sunny.UI.UILabel();
+            this.groupBox7 = new System.Windows.Forms.GroupBox();
+            this.bt_DeliverStart = new Sunny.UI.UISymbolButton();
             this.groupBox4.SuspendLayout();
             this.RTKComm_out.SuspendLayout();
             this.RTK_Com_out.SuspendLayout();
@@ -223,6 +225,7 @@
             this.uiTabControl2.SuspendLayout();
             this.tabPage5.SuspendLayout();
             this.tabPage6.SuspendLayout();
+            this.groupBox7.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox4
@@ -2853,11 +2856,43 @@
             this.uiLabel67.Text = "通讯类型：      TCP";
             this.uiLabel67.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // groupBox7
+            // 
+            this.groupBox7.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox7.Controls.Add(this.bt_DeliverStart);
+            this.groupBox7.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.groupBox7.Location = new System.Drawing.Point(607, 491);
+            this.groupBox7.Name = "groupBox7";
+            this.groupBox7.Size = new System.Drawing.Size(296, 220);
+            this.groupBox7.TabIndex = 73;
+            this.groupBox7.TabStop = false;
+            this.groupBox7.Text = "送餐任务";
+            // 
+            // bt_DeliverStart
+            // 
+            this.bt_DeliverStart.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.bt_DeliverStart.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.bt_DeliverStart.FillColor2 = System.Drawing.Color.Black;
+            this.bt_DeliverStart.FillColorGradient = true;
+            this.bt_DeliverStart.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_DeliverStart.Location = new System.Drawing.Point(99, 179);
+            this.bt_DeliverStart.MinimumSize = new System.Drawing.Size(1, 1);
+            this.bt_DeliverStart.Name = "bt_DeliverStart";
+            this.bt_DeliverStart.Size = new System.Drawing.Size(90, 35);
+            this.bt_DeliverStart.Symbol = 361633;
+            this.bt_DeliverStart.SymbolOffset = new System.Drawing.Point(0, 2);
+            this.bt_DeliverStart.SymbolSize = 20;
+            this.bt_DeliverStart.TabIndex = 65;
+            this.bt_DeliverStart.Text = "启 动";
+            this.bt_DeliverStart.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_DeliverStart.Click += new System.EventHandler(this.bt_DeliverStart_Click);
+            // 
             // CommConnect
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(916, 719);
+            this.Controls.Add(this.groupBox7);
             this.Controls.Add(this.groupBox6);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox1);
@@ -2927,6 +2962,7 @@
             this.tabPage5.PerformLayout();
             this.tabPage6.ResumeLayout(false);
             this.tabPage6.PerformLayout();
+            this.groupBox7.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -3095,5 +3131,7 @@
         private Sunny.UI.UILabel uiLabel67;
         private Sunny.UI.UITextBox tb_App_URL;
         private Sunny.UI.UISymbolButton bt_CabinetConnect;
+        private System.Windows.Forms.GroupBox groupBox7;
+        private Sunny.UI.UISymbolButton bt_DeliverStart;
     }
 }

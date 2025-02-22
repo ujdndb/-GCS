@@ -46,6 +46,7 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtOutput = new System.Windows.Forms.TextBox();
             this.gp_DroneStates = new System.Windows.Forms.GroupBox();
+            this.uiLabel2 = new Sunny.UI.UILabel();
             this.lb_test = new Sunny.UI.UILabel();
             this.lb_DroneId = new Sunny.UI.UILabel();
             this.lb_GpsStar = new Sunny.UI.UILabel();
@@ -68,7 +69,6 @@
             this.lb_flyMode = new Sunny.UI.UILabel();
             this.uiLabel1 = new Sunny.UI.UILabel();
             this.panel_HUD = new System.Windows.Forms.Panel();
-            this.uiLabel2 = new Sunny.UI.UILabel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pic_logo)).BeginInit();
             this.panel_Map.SuspendLayout();
@@ -304,7 +304,7 @@
             this.panel_Map.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel_Map.Location = new System.Drawing.Point(0, 0);
             this.panel_Map.Name = "panel_Map";
-            this.panel_Map.Size = new System.Drawing.Size(1920, 800);
+            this.panel_Map.Size = new System.Drawing.Size(1680, 800);
             this.panel_Map.TabIndex = 1;
             // 
             // groupBox1
@@ -360,10 +360,21 @@
             this.gp_DroneStates.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.gp_DroneStates.Location = new System.Drawing.Point(1557, 374);
             this.gp_DroneStates.Name = "gp_DroneStates";
-            this.gp_DroneStates.Size = new System.Drawing.Size(360, 256);
+            this.gp_DroneStates.Size = new System.Drawing.Size(120, 256);
             this.gp_DroneStates.TabIndex = 16;
             this.gp_DroneStates.TabStop = false;
             this.gp_DroneStates.Text = "飞行器状态";
+            // 
+            // uiLabel2
+            // 
+            this.uiLabel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
+            this.uiLabel2.Location = new System.Drawing.Point(6, 80);
+            this.uiLabel2.Name = "uiLabel2";
+            this.uiLabel2.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel2.TabIndex = 21;
+            this.uiLabel2.Text = "任务编号：";
+            this.uiLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lb_test
             // 
@@ -603,19 +614,8 @@
             this.panel_HUD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_HUD.Location = new System.Drawing.Point(1557, 50);
             this.panel_HUD.Name = "panel_HUD";
-            this.panel_HUD.Size = new System.Drawing.Size(361, 318);
+            this.panel_HUD.Size = new System.Drawing.Size(121, 318);
             this.panel_HUD.TabIndex = 15;
-            // 
-            // uiLabel2
-            // 
-            this.uiLabel2.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiLabel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLabel2.Location = new System.Drawing.Point(6, 80);
-            this.uiLabel2.Name = "uiLabel2";
-            this.uiLabel2.Size = new System.Drawing.Size(100, 23);
-            this.uiLabel2.TabIndex = 21;
-            this.uiLabel2.Text = "任务编号：";
-            this.uiLabel2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // Form1
             // 
@@ -624,7 +624,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1920, 800);
+            this.ClientSize = new System.Drawing.Size(1680, 800);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel_Map);
             this.EscClose = true;

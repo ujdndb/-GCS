@@ -22,6 +22,7 @@ using System.IO;
 using System.Net;
 using GCS_Manger.AdditionalComm;
 using System.Net.WebSockets;
+using System.Runtime.InteropServices;
 
 
 namespace GCS_Manger
@@ -943,6 +944,22 @@ namespace GCS_Manger
             {
                 MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        private async void bt_DeliverStart_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                await _additionalCommunicationManager.DeliverStart();
+                bt_DeliverStart.Text = "启动成功";
+                bt_DeliverStart.FillColor = Color.FromArgb(80, 160, 255);
+                bt_DeliverStart.FillColor2 = Color.FromArgb(80, 160, 255);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
+
         }
         /***************************************时钟刷新******************************/
         private MilliTimer _milliTimer = new MilliTimer();

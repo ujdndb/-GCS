@@ -39,7 +39,20 @@ namespace GCS_Manger.AdditionalComm
             _msgReceiveFromApp = new MsgReceiveFromApp();
             _msgSendToCabinet = new MsgSendToCabinet();
             _msgReceiveFromCabinet = new MsgReceiveFromCabinet();
-            _ = Task.Run(DeliverFlightControl);//启动送餐控制线程
+            //_ = Task.Run(DeliverFlightControl);//启动送餐控制线程
+        }
+        // 启动送餐任务的方法
+        public async Task DeliverStart()
+        {
+            try
+            {
+                _ = Task.Run(DeliverFlightControl);//启动送餐控制线程
+                Console.WriteLine("启动送餐任务成功");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"启动送餐任务失败: {ex.Message}");
+            }
         }
 
         // 连接 APP 的方法
