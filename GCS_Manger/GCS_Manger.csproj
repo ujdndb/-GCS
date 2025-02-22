@@ -43,9 +43,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\GCS_Mavlink_Base\bin\Debug\GCS_Mavlink_Base.dll</HintPath>
     </Reference>
-    <Reference Include="GCS_Mavlink_Comm">
-      <HintPath>..\GCS_Mavlink_Comm\bin\Debug\GCS_Mavlink_Comm.dll</HintPath>
-    </Reference>
     <Reference Include="GMap.NET.Core, Version=1.7.5.0, Culture=neutral, PublicKeyToken=b85b9027b614afef, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Debug\GMap.NET.Core.dll</HintPath>
@@ -172,7 +169,6 @@
     <Compile Include="窗口\通讯连接\CommConnect.Designer.cs">
       <DependentUpon>CommConnect.cs</DependentUpon>
     </Compile>
-    <Compile Include="窗口\通讯连接\HttpComm.cs" />
     <Compile Include="窗口\集群控制\SwarmCtrol.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -245,6 +241,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\uav.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GCS_Mavlink_Comm\GCS_Mavlink_Comm.csproj">
+      <Project>{b01a0669-6609-42b3-8136-456d3ac92327}</Project>
+      <Name>GCS_Mavlink_Comm</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

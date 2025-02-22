@@ -1,9 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29403.142
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35506.116 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCS_Manger", "GCS_Manger\GCS_Manger.csproj", "{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCS_Mavlink_Comm", "GCS_Mavlink_Comm\GCS_Mavlink_Comm.csproj", "{B01A0669-6609-42B3-8136-456D3AC92327}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCS_Comm", "GCS_Comm\GCS_Comm.csproj", "{BBAF0A0B-5C77-4412-B00E-C1623ACA673E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +19,14 @@ Global
 		{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B01A0669-6609-42B3-8136-456D3AC92327}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B01A0669-6609-42B3-8136-456D3AC92327}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B01A0669-6609-42B3-8136-456D3AC92327}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B01A0669-6609-42B3-8136-456D3AC92327}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBAF0A0B-5C77-4412-B00E-C1623ACA673E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBAF0A0B-5C77-4412-B00E-C1623ACA673E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBAF0A0B-5C77-4412-B00E-C1623ACA673E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBAF0A0B-5C77-4412-B00E-C1623ACA673E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

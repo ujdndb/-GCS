@@ -11,7 +11,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using GCS_Manger.HttpComm;
 using System;
 using System.Text;
 using System.Threading.Tasks;

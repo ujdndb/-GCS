@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using HUD;
 using System.Windows.Forms.Integration;
-using GCS_Manger.HttpComm;
 
 
 namespace GCS_Manger
