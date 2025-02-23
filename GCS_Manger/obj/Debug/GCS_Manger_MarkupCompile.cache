@@ -4,7 +4,7 @@
 exe
 C#
 .cs
-D:\Documents\MyProject\GCS_Manger\GCS_Manger\obj\Debug\
+D:\Projects\GCS_Manger\GCS_Manger\obj\Debug\
 GCS_Manger
 none
 false
@@ -13,7 +13,7 @@ DEBUG;TRACE
 1-705186509
 
 291163368928
-1421789991589
+142-60667969
 HUD\UHud.xaml;
 
 False

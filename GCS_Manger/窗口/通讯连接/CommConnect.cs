@@ -22,6 +22,7 @@ using System.Net;
 using GCS_Manger.AdditionalComm;
 using System.Net.WebSockets;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 
 
 namespace GCS_Manger
@@ -536,7 +537,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("px4_Serial", "Port", cb_uavSerialPort.Text);   // 配置记录
                                 _config.ConfigWr("px4_Serial", "Baud", cb_uavSerialBaud.Text);
-                                Decode();
+                                PX4Decode();
                             }
                             break;
                         case 1:
@@ -551,7 +552,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("px4_Tcp", "ServerIP", tb_uavRemoteIP.Text);        // 配置记录
                                 _config.ConfigWr("px4_Tcp", "ServerPort", tb_uavTeleport.Text.ToString());
-                                Decode();
+                                PX4Decode();
                             }
                             break;
                         case 2:
@@ -568,7 +569,7 @@ namespace GCS_Manger
                                 _config.ConfigWr("px4_Udp", "LocalPort", tb_uavLocalPort.Text.ToString());
                                 _config.ConfigWr("px4_Udp", "RemoteIP", tb_uavAimIP.Text);
                                 _config.ConfigWr("px4_Udp", "RemotePort", tb_uavAimPort.Text.ToString());
-                                Decode();
+                                PX4Decode();
                             }
                             break;
                     }
@@ -612,7 +613,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("rtk_Serial", "Port", cb_RTK_port.Text);   // 配置记录
                                 _config.ConfigWr("rtk_Serial", "Baud", cb_RTK_baud.Text);
-                                Decode();
+                                RTKDecode();
                             }
                             break;
                         case 1:
@@ -627,7 +628,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("rtk_Tcp", "ServerIP", tb_RTKTcp_Ip.Text);        // 配置记录
                                 _config.ConfigWr("rtk_Tcp", "ServerPort", tb_RTKTcp_Port.Text.ToString());
-                                Decode();
+                                RTKDecode();
                             }
                             break;
                         case 2:
@@ -644,7 +645,7 @@ namespace GCS_Manger
                                 _config.ConfigWr("rtk_Udp", "LocalPort", tb_RTKUdp_LoadPort.Text.ToString());
                                 _config.ConfigWr("rtk_Udp", "RemoteIP", tb_RTKUdp_AimIp.Text);
                                 _config.ConfigWr("rtk_Udp", "RemotePort", tb_RTKUdp_AimPort.Text.ToString());
-                                Decode();
+                                RTKDecode();
                             }
                             break;
                     }
@@ -826,7 +827,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("Offboard_Serial", "Port", cb_OffboardPort.Text);   // 配置记录
                                 _config.ConfigWr("Offboard_Serial", "Baud", cb_OffboardBauds.Text);
-                                Decode();
+                                OffboardDecode();
                             }
                             break;
                         case 1:
@@ -840,7 +841,7 @@ namespace GCS_Manger
 
                                 _config.ConfigWr("Offboard_Tcp", "ServerIP", tb_Offboard_TCPIP.Text);        // 配置记录
                                 _config.ConfigWr("Offboard_Tcp", "ServerPort", tb_Offboard_TCPPort.Text.ToString());
-                                Decode();
+                                OffboardDecode();
                             }
                             break;
                         case 2:
@@ -856,7 +857,7 @@ namespace GCS_Manger
                                 _config.ConfigWr("Offboard_Udp", "LocalPort", tb_Offboard_UDPLocalPort.Text.ToString());
                                 _config.ConfigWr("Offboard_Udp", "RemoteIP", tb_Offboard_UDPAimIP.Text);
                                 _config.ConfigWr("Offboard_Udp", "RemotePort", tb_Offboard_UDPAimPort.Text.ToString());
-                                Decode();
+                                OffboardDecode();
                             }
                             break;
                     }
@@ -994,7 +995,7 @@ namespace GCS_Manger
 
         /******************************************解码线程***************************/
         //解码与发送线程
-        private void Decode()
+        private void PX4Decode()
         {
             this.Invoke(new Action(() =>
             {
@@ -1008,6 +1009,80 @@ namespace GCS_Manger
 
             })); //PX4解码
 
+            //this.Invoke(new Action(() =>
+            //{
+            //    Task.Run(() =>
+            //    {
+            //        while (_mavlinkComm.Offboard.ConnStatus)
+            //        {
+            //            _mavlinkComm.Offboard.Decode();
+            //        }
+            //    });
+
+            //})); //Offboard解码
+
+            //if(_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
+            //{
+            //    this.Invoke(new Action(() =>
+            //    {
+            //        Task.Run(() =>
+            //        {
+            //            while (_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
+            //            {
+            //                bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
+            //                if (bytesRead > 0)
+            //                {
+            //                    byte[] packet = SetCMD.RTCM(1,0,buffer);
+            //                    _mavlinkComm.PX4.Send(packet);
+            //                }
+            //                else
+            //                {
+            //                    return;
+            //                }
+            //            }
+            //        });
+
+            //    }));
+            //}       //RTK发送
+        }
+        private void RTKDecode()
+        {
+          
+
+            if (_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
+            {
+                this.Invoke(new Action(() =>
+                {
+                    Task.Run(() =>
+                    {
+                        while (_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
+                        {
+                            bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
+                            if (bytesRead > 0)
+                            {
+                                byte[] packet = SetCMD.RTCM(1, 0, buffer);
+                                _mavlinkComm.PX4.Send(packet);
+                                uint _ID = 1;
+                                Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
+                                Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
+                                Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
+                                Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
+                            }
+                            else
+                            {
+                                return;
+                            }
+                        }
+                    });
+
+                }));
+            }       //RTK发送
+        }
+
+        private void OffboardDecode()
+        {
+            
+
             this.Invoke(new Action(() =>
             {
                 Task.Run(() =>
@@ -1020,29 +1095,7 @@ namespace GCS_Manger
 
             })); //Offboard解码
 
-            if(_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
-            {
-                this.Invoke(new Action(() =>
-                {
-                    Task.Run(() =>
-                    {
-                        while (_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
-                        {
-                            bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
-                            if (bytesRead > 0)
-                            {
-                                byte[] packet = SetCMD.RTCM(1,0,buffer);
-                                _mavlinkComm.PX4.Send(packet);
-                            }
-                            else
-                            {
-                                return;
-                            }
-                        }
-                    });
 
-                }));
-            }       //RTK发送
         }
 
         private void SendChange()

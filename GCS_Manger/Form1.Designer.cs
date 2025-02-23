@@ -95,7 +95,7 @@
             this.panel1.Controls.Add(this.lb_timeNow);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1920, 70);
+            this.panel1.Size = new System.Drawing.Size(2160, 70);
             this.panel1.TabIndex = 0;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.MainPaint);
             // 
@@ -108,7 +108,7 @@
             this.bt_Video.FillColor2 = System.Drawing.Color.Black;
             this.bt_Video.FillColorGradient = true;
             this.bt_Video.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_Video.Location = new System.Drawing.Point(961, 9);
+            this.bt_Video.Location = new System.Drawing.Point(1201, 9);
             this.bt_Video.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_Video.Name = "bt_Video";
             this.bt_Video.Size = new System.Drawing.Size(105, 35);
@@ -125,7 +125,7 @@
             this.uiLine1.Direction = Sunny.UI.UILine.LineDirection.Vertical;
             this.uiLine1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLine1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLine1.Location = new System.Drawing.Point(941, 14);
+            this.uiLine1.Location = new System.Drawing.Point(1181, 14);
             this.uiLine1.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiLine1.Name = "uiLine1";
             this.uiLine1.Size = new System.Drawing.Size(14, 24);
@@ -140,7 +140,7 @@
             this.bt_dronelist.FillColor2 = System.Drawing.Color.Black;
             this.bt_dronelist.FillColorGradient = true;
             this.bt_dronelist.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_dronelist.Location = new System.Drawing.Point(608, 8);
+            this.bt_dronelist.Location = new System.Drawing.Point(848, 8);
             this.bt_dronelist.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_dronelist.Name = "bt_dronelist";
             this.bt_dronelist.Size = new System.Drawing.Size(105, 35);
@@ -160,7 +160,7 @@
             this.bt_swarmCtrol.FillColor2 = System.Drawing.Color.Black;
             this.bt_swarmCtrol.FillColorGradient = true;
             this.bt_swarmCtrol.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_swarmCtrol.Location = new System.Drawing.Point(830, 8);
+            this.bt_swarmCtrol.Location = new System.Drawing.Point(1070, 8);
             this.bt_swarmCtrol.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_swarmCtrol.Name = "bt_swarmCtrol";
             this.bt_swarmCtrol.Size = new System.Drawing.Size(105, 35);
@@ -179,7 +179,7 @@
             this.bt_droneControl.FillColor2 = System.Drawing.Color.Black;
             this.bt_droneControl.FillColorGradient = true;
             this.bt_droneControl.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_droneControl.Location = new System.Drawing.Point(719, 8);
+            this.bt_droneControl.Location = new System.Drawing.Point(959, 8);
             this.bt_droneControl.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_droneControl.Name = "bt_droneControl";
             this.bt_droneControl.Size = new System.Drawing.Size(105, 35);
@@ -199,7 +199,7 @@
             this.btn_states.FillColor2 = System.Drawing.Color.Black;
             this.btn_states.FillColorGradient = true;
             this.btn_states.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_states.Location = new System.Drawing.Point(477, 7);
+            this.btn_states.Location = new System.Drawing.Point(717, 7);
             this.btn_states.MinimumSize = new System.Drawing.Size(1, 1);
             this.btn_states.Name = "btn_states";
             this.btn_states.Size = new System.Drawing.Size(105, 35);
@@ -231,7 +231,7 @@
             this.btn_Com.FillColor2 = System.Drawing.Color.Black;
             this.btn_Com.FillColorGradient = true;
             this.btn_Com.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_Com.Location = new System.Drawing.Point(366, 7);
+            this.btn_Com.Location = new System.Drawing.Point(606, 7);
             this.btn_Com.MinimumSize = new System.Drawing.Size(1, 1);
             this.btn_Com.Name = "btn_Com";
             this.btn_Com.Size = new System.Drawing.Size(105, 35);
@@ -249,7 +249,7 @@
             this.uiLine4.Direction = Sunny.UI.UILine.LineDirection.Vertical;
             this.uiLine4.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.uiLine4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(48)))));
-            this.uiLine4.Location = new System.Drawing.Point(588, 13);
+            this.uiLine4.Location = new System.Drawing.Point(828, 13);
             this.uiLine4.MinimumSize = new System.Drawing.Size(1, 1);
             this.uiLine4.Name = "uiLine4";
             this.uiLine4.Size = new System.Drawing.Size(14, 24);
@@ -304,7 +304,7 @@
             this.panel_Map.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel_Map.Location = new System.Drawing.Point(0, 0);
             this.panel_Map.Name = "panel_Map";
-            this.panel_Map.Size = new System.Drawing.Size(1680, 800);
+            this.panel_Map.Size = new System.Drawing.Size(1920, 800);
             this.panel_Map.TabIndex = 1;
             // 
             // groupBox1
@@ -360,7 +360,7 @@
             this.gp_DroneStates.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.gp_DroneStates.Location = new System.Drawing.Point(1557, 374);
             this.gp_DroneStates.Name = "gp_DroneStates";
-            this.gp_DroneStates.Size = new System.Drawing.Size(120, 256);
+            this.gp_DroneStates.Size = new System.Drawing.Size(360, 256);
             this.gp_DroneStates.TabIndex = 16;
             this.gp_DroneStates.TabStop = false;
             this.gp_DroneStates.Text = "飞行器状态";
@@ -614,7 +614,7 @@
             this.panel_HUD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel_HUD.Location = new System.Drawing.Point(1557, 50);
             this.panel_HUD.Name = "panel_HUD";
-            this.panel_HUD.Size = new System.Drawing.Size(121, 318);
+            this.panel_HUD.Size = new System.Drawing.Size(361, 318);
             this.panel_HUD.TabIndex = 15;
             // 
             // Form1
@@ -624,7 +624,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1680, 800);
+            this.ClientSize = new System.Drawing.Size(1920, 800);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel_Map);
             this.EscClose = true;

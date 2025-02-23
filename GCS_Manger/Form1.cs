@@ -160,6 +160,13 @@ namespace GCS_Manger
 
                 //for test
                 lb_test.Text = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq.ToString(); //任务序号
+                //lb_test.Text = _mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate.ToString();
+                //Console.WriteLine(_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate);
+                //Console.WriteLine(_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate);
+                //Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
+                //Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
+                //Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
+                //Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
                 //MessageAppSend.A = _mavlinkComm.PX4.DroneStates[_ID].MissionCurrent.seq;
 
                 if (isArmed == 1)
