@@ -73,11 +73,15 @@
     <Compile Include="设置\OnboardCtrol.cs" />
     <Compile Include="设置\Return.cs" />
     <Compile Include="设置\RTCM.cs" />
+    <Compile Include="设置\SetActuator.cs" />
     <Compile Include="设置\Takeoff.cs" />
     <Compile Include="设置\WayPoint.cs" />
     <Compile Include="设置\WayPointNum.cs" />
     <Compile Include="设置\XboxCtrols.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="解码模型\App服务器\" />
+    <Folder Include="解码模型\机柜\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

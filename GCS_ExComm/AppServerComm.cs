@@ -1,7 +1,7 @@
-﻿namespace GCS_ExComm
+﻿
+namespace GCS_ExComm
 {
-    public class AppServerComm
-    {
+    
 
-    }
+
 }

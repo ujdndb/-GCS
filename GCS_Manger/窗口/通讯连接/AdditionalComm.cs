@@ -8,7 +8,6 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using GCS_Manger.AdditionalCMD;
 using GCS_Mavlink_Comm;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -293,7 +292,7 @@ namespace GCS_Manger.AdditionalComm
                     byte[] packet;
                     const int CMD_ID = 0;
                     //夹取餐盒
-                    packet = AddSetCMD.SetActuator(CMD_ID, 0, -1f);
+                    packet = SetCMD.SetActuator(CMD_ID, 0, -1f);
                     _mavlinkComm.PX4.Send(packet);
                     //切换任务模式
                     packet = SetCMD.FlyMode(CMD_ID, 0, "Mission");
