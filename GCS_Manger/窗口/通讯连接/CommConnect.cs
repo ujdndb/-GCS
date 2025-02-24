@@ -28,7 +28,6 @@ namespace GCS_Manger
 {
     public partial class CommConnect : UIForm
     {
-        private ExComm _exComm;
         private MavlinkComm _mavlinkComm;
         private byte[] buffer = new byte[1024];
         private int bytesRead = 0;
@@ -41,7 +40,6 @@ namespace GCS_Manger
             this.AutoScaleMode = AutoScaleMode.Dpi;
             InitializeComponent();
             _mavlinkComm = mavlinkComm;
-            _exComm = new ExComm();
             _additionalCommunicationManager = new AdditionalCommunicationManager(_mavlinkComm);
         }
 

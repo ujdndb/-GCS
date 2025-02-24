@@ -169,6 +169,4 @@ D:\Projects\GCS_Manger\GCS_Manger\obj\Debug\GCS_Manger.csproj.CoreCompileInputs.
 D:\Projects\GCS_Manger\GCS_Manger\obj\Debug\GCS_Manger.csproj.Up2Date
 D:\Projects\GCS_Manger\GCS_Manger\obj\Debug\GCS_Manger.exe
 D:\Projects\GCS_Manger\GCS_Manger\obj\Debug\GCS_Manger.pdb
-D:\Documents\MyProject\GCS_Manger\GCS_Manger\bin\Debug\GCS_ExComm.dll
-D:\Documents\MyProject\GCS_Manger\GCS_Manger\bin\Debug\GCS_ExComm.pdb
-D:\Documents\MyProject\GCS_Manger\GCS_Manger\bin\Debug\GCS_ExComm.dll.config
+D:\Documents\MyProject\GCS_Manger\GCS_Manger\bin\Debug\GCS_Mavlink_Comm.dll.config

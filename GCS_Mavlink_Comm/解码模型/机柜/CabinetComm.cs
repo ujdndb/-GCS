@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using GCS_Mavlink_Base;
 
 namespace GCS_ExComm
 {
     
-    public class CabinetComm : Transceiver
+    public class CabinetComm : MavlinkTransceiver
     {
         public MsgSendToCabinet _msgSendToCabinet;
         public MsgReceiveFromCabinet _msgReceiveFromCabinet;
@@ -21,7 +23,7 @@ namespace GCS_ExComm
         {
             try
             {
-                var json = System.Text.Json.JsonSerializer.Serialize(_msgSendToCabinet);
+                var json = JsonSerializer.Serialize(_msgSendToCabinet);
                 byte[] data = Encoding.UTF8.GetBytes(json);
                 Write(data);
 
