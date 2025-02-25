@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace GCS_Mavlink_Comm
 {
     public class MavlinkComm 
@@ -13,6 +14,8 @@ namespace GCS_Mavlink_Comm
         private RTKCommIn _rTKCommIn = null;
         private RTKCommOut _rTKCommOut = null;
         private RTKComm _rTKComm = null;
+        private CabinetComm _cabinetComm = null;
+        private AppServerComm _appServerComm = null;
 
         public MavlinkComm()
         {
@@ -21,6 +24,8 @@ namespace GCS_Mavlink_Comm
             _rTKCommIn = new RTKCommIn();
             _rTKCommOut = new RTKCommOut();
             _rTKComm = new RTKComm();
+            _cabinetComm = new CabinetComm();
+            _appServerComm = new AppServerComm();
         }
 
         /// <summary>
@@ -43,5 +48,13 @@ namespace GCS_Mavlink_Comm
         /// RTK数据
         /// </summary>
         public RTKComm RTKComm { get => _rTKComm; }
+        /// <summary>
+        /// 机柜数据
+        /// </summary>
+        public CabinetComm CabinetComm { get => _cabinetComm; }
+        /// <summary>
+        /// APP服务器数据
+        /// </summary>
+        public AppServerComm AppServerComm { get => _appServerComm; }
     }
 }

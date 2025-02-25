@@ -1,7 +1,0 @@
-﻿
-namespace GCS_ExComm
-{
-    
-
-
-}

@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "D:\\Documents\\MyProject\\GCS_Manger\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|d:\\documents\\myproject\\gcs_manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\appservercomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\appservercomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|d:\\documents\\myproject\\gcs_manger\\gcs_mavlink_comm\\mavlinkcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\mavlinkcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\dronecmd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\dronecmd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\commconnect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\commconnect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -11,48 +23,32 @@
       "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\commconnect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|d:\\documents\\myproject\\gcs_manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\cabinetcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\cabinetcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\cabinetcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_mavlink_comm\\mavlinkcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\mavlinkcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\px4comm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\px4comm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\additionalcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\additionalcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\dronecmd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\dronecmd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\offboardcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\offboardcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u901A\u7528\\millitimer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u901A\u7528\\millitimer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\dronelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\offboardcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B01A0669-6609-42B3-8136-456D3AC92327}|GCS_Mavlink_Comm\\GCS_Mavlink_Comm.csproj|solutionrelative:gcs_mavlink_comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\offboardcomm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u901A\u7528\\millitimer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|solutionrelative:gcs_manger\\\u901A\u7528\\millitimer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BB19FE84-05A5-4290-905C-D7CFFB9D50C0}|GCS_Manger\\GCS_Manger.csproj|D:\\Documents\\MyProject\\GCS_Manger\\gcs_manger\\\u901A\u7528\\config.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -65,28 +61,25 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "DockedWidth": 250,
+          "SelectedChildIndex": 0,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "OffboardComm.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
-              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
-              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "AppServerComm.cs",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\AppServerComm.cs",
+              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\AppServerComm.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\AppServerComm.cs",
+              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\app\u670D\u52A1\u5668\\AppServerComm.cs",
+              "ViewState": "AgIAAAkAAAAAoJmZmZnZvxMAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-23T13:16:47.132Z"
+              "WhenOpened": "2025-02-25T13:07:49.936Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 9,
               "Title": "Form1.cs",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\Form1.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\Form1.cs",
@@ -99,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "CommConnect.cs [\u8BBE\u8BA1]",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
@@ -111,7 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "Form1.cs [\u8BBE\u8BA1]",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\Form1.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\Form1.cs",
@@ -123,7 +116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 7,
               "Title": "DroneList.cs",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
@@ -131,22 +124,24 @@
               "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
               "ViewState": "AgIAAGIAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-22T13:03:46.112Z"
+              "WhenOpened": "2025-02-22T13:03:46.112Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DroneList.cs [\u8BBE\u8BA1]",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
+              "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs [\u8BBE\u8BA1]",
+              "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs [\u8BBE\u8BA1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-22T13:03:40.815Z",
+              "EditorCaption": " [\u8BBE\u8BA1]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "DroneList.cs [\u8BBE\u8BA1]",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
-              "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs",
-              "ToolTip": "D:\\Projects\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs [\u8BBE\u8BA1]",
-              "RelativeToolTip": "..\\..\\..\\Projects\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u98DE\u673A\u5217\u8868\\DroneList.cs [\u8BBE\u8BA1]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-22T13:03:40.815Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
               "Title": "Config.cs",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u901A\u7528\\Config.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\\u901A\u7528\\Config.cs",
@@ -159,6 +154,22 @@
             {
               "$type": "Document",
               "DocumentIndex": 10,
+              "Title": "OffboardComm.cs",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
+              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
+              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u677F\u8F7D\u8BA1\u7B97\u673A\\\u6A21\u578B\\OffboardComm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-23T13:16:47.132Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "MilliTimer.cs",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u901A\u7528\\MilliTimer.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\\u901A\u7528\\MilliTimer.cs",
@@ -171,80 +182,58 @@
           ]
         },
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "DockedWidth": 150,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CabinetComm.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
-              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
-              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "MavlinkComm.cs",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\MavlinkComm.cs",
+              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\MavlinkComm.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\MavlinkComm.cs",
+              "RelativeToolTip": "GCS_Mavlink_Comm\\MavlinkComm.cs",
+              "ViewState": "AgIAAAIAAACgmpmZmZkRwDkAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-24T09:44:03.698Z",
+              "WhenOpened": "2025-02-25T13:54:50.489Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
+              "Title": "CommConnect.cs",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
+              "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
+              "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAArwBQEAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-22T13:04:22.264Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "DroneCMD.cs [\u8BBE\u8BA1]",
               "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\DroneCMD.cs",
               "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\DroneCMD.cs",
               "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\DroneCMD.cs [\u8BBE\u8BA1]",
               "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u5355\u673A\u6307\u4EE4\\DroneCMD.cs [\u8BBE\u8BA1]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-23T13:58:10.853Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MavlinkComm.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\MavlinkComm.cs",
-              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\MavlinkComm.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\MavlinkComm.cs",
-              "RelativeToolTip": "GCS_Mavlink_Comm\\MavlinkComm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-23T13:55:26.691Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AdditionalComm.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\AdditionalComm.cs",
-              "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\AdditionalComm.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\AdditionalComm.cs",
-              "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\AdditionalComm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-23T12:33:18.116Z"
+              "WhenOpened": "2025-02-23T13:58:10.853Z",
+              "EditorCaption": " [\u8BBE\u8BA1]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "PX4Comm.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\PX4Comm.cs",
-              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\PX4Comm.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\PX4Comm.cs",
-              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u98DE\u63A7\\PX4Comm.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAARAAAAAAAAAA==",
+              "Title": "CabinetComm.cs",
+              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
+              "RelativeDocumentMoniker": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
+              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
+              "RelativeToolTip": "GCS_Mavlink_Comm\\\u89E3\u7801\u6A21\u578B\\\u673A\u67DC\\CabinetComm.cs",
+              "ViewState": "AgIAABEAAAAAzszMzMwkwCoAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-23T13:16:49.598Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CommConnect.cs",
-              "DocumentMoniker": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
-              "RelativeDocumentMoniker": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
-              "ToolTip": "D:\\Documents\\MyProject\\GCS_Manger\\GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
-              "RelativeToolTip": "GCS_Manger\\\u7A97\u53E3\\\u901A\u8BAF\u8FDE\u63A5\\CommConnect.cs",
-              "ViewState": "AgIAAAQAAAAAMDMzMzPzvx0AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-22T13:04:22.264Z",
+              "WhenOpened": "2025-02-24T09:44:03.698Z",
               "EditorCaption": ""
             }
           ]

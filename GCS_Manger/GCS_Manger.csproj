@@ -161,7 +161,6 @@
     <Compile Include="窗口\视频播放\Video.Designer.cs">
       <DependentUpon>Video.cs</DependentUpon>
     </Compile>
-    <Compile Include="窗口\通讯连接\AdditionalComm.cs" />
     <Compile Include="窗口\通讯连接\CommConnect.cs">
       <SubType>Form</SubType>
     </Compile>

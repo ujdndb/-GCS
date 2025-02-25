@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using GCS_Mavlink_Base;
 
-namespace GCS_ExComm
+namespace GCS_Mavlink_Comm
 {
     
     public class CabinetComm : MavlinkTransceiver
