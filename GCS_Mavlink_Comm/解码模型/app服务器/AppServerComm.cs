@@ -18,22 +18,30 @@ namespace GCS_Mavlink_Comm
         private CancellationTokenSource _webSocketCts;
         public MsgSendToApp _msgSendToApp;
         public MsgReceiveFromApp _msgReceiveFromApp;
+        private bool _isConnect = false;
+
         public AppServerComm()
         {
-
+            //_webSocket = new ClientWebSocket();
+            //_webSocketCts = new CancellationTokenSource();
+            _msgSendToApp = new MsgSendToApp();
+            _msgReceiveFromApp = new MsgReceiveFromApp();
         }
-        public bool ConnStatus => _webSocket.State == WebSocketState.Open;
+        public bool ConnStatus => _isConnect;
+
 
 
         public async Task Connect(string webSocketUri)
         {
-            _webSocket = new ClientWebSocket();
-            _webSocketCts = new CancellationTokenSource();
             try
             {
+                _webSocket = new ClientWebSocket();
+                _webSocketCts = new CancellationTokenSource();
+                _msgReceiveFromApp = new MsgReceiveFromApp();
                 if (_webSocket.State != WebSocketState.Open)
                 {
                     await _webSocket.ConnectAsync(new Uri(webSocketUri), _webSocketCts.Token);
+                    _isConnect = true;
                     Console.WriteLine("成功连接到 APP服务器");
                 }
             }
@@ -47,11 +55,15 @@ namespace GCS_Mavlink_Comm
         {
             try 
             {
-                _webSocketCts.Cancel();
                 if (_webSocket.State == WebSocketState.Open)
                 {
                     await _webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", CancellationToken.None);
-
+                    _webSocketCts.Cancel();
+                    _webSocket.Dispose();
+                    _webSocket = null;
+                    _webSocketCts.Dispose();
+                    _webSocketCts = null;
+                    _isConnect = false;
                 }
                 Console.WriteLine("与 APP服务器的连接已断开。");
             }
@@ -92,14 +104,8 @@ namespace GCS_Mavlink_Comm
                 if (result.MessageType == WebSocketMessageType.Text)
                 {
                     var messageJson = Encoding.UTF8.GetString(buffer, 0, result.Count);
-                    // 检查是否是 JSON 格式
-                    if (!messageJson.TrimStart().StartsWith("{"))
-                    {
-                        Console.WriteLine("Received invalid JSON format.");
-                        Console.WriteLine(messageJson);
-                        var message = JsonSerializer.Deserialize<MsgReceiveFromApp>(messageJson);
-                        _msgReceiveFromApp = message;
-                    }
+                    var message = JsonSerializer.Deserialize<MsgReceiveFromApp>(messageJson);
+                    _msgReceiveFromApp = message;
                 }
             }
             catch (Exception ex)

@@ -963,7 +963,6 @@ namespace GCS_Manger
             }
 
         }
-
         //连接机柜
         private void bt_CabinetConnect_Click(object sender, EventArgs e)
         {
@@ -1035,22 +1034,6 @@ namespace GCS_Manger
             {
                 MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-        }
-        private async void bt_DeliverStart_Click(object sender, EventArgs e)
-        {
-            //try
-            //{
-            //    await _additionalCommunicationManager.DeliverStart();
-            //    bt_DeliverStart.Text = "启动成功";
-            //    bt_DeliverStart.FillColor = Color.FromArgb(80, 160, 255);
-            //    bt_DeliverStart.FillColor2 = Color.FromArgb(80, 160, 255);
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
-            
 
         }
         /***************************************时钟刷新******************************/
@@ -1214,6 +1197,7 @@ namespace GCS_Manger
                     while (_mavlinkComm.AppServerComm.ConnStatus)
                     {
                        await _mavlinkComm.AppServerComm.Receive();
+                       Console.WriteLine($"从APP服务器收到: {_mavlinkComm.AppServerComm._msgReceiveFromApp.TakeOff.ToString()}");
                     }
                 });
 

@@ -149,6 +149,7 @@
     <Compile Include="地图\Map2D\结构体\WayPoints.cs" />
     <Compile Include="地图\Map2D\飞机\LayerDrone.cs" />
     <Compile Include="地图\Map2D\飞机\MarkerDrone.cs" />
+    <Compile Include="窗口\单机指令\AutoManage.cs" />
     <Compile Include="窗口\单机指令\DroneCMD.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -16,7 +16,8 @@ namespace GCS_Mavlink_Comm
         public MsgReceiveFromCabinet _msgReceiveFromCabinet;
         public CabinetComm()
         {
-
+            _msgSendToCabinet = new MsgSendToCabinet();
+            _msgReceiveFromCabinet = new MsgReceiveFromCabinet();
         }
 
         public void Send()
@@ -26,7 +27,6 @@ namespace GCS_Mavlink_Comm
                 var json = JsonSerializer.Serialize(_msgSendToCabinet);
                 byte[] data = Encoding.UTF8.GetBytes(json);
                 Write(data);
-
             }
             catch (Exception ex)
             {

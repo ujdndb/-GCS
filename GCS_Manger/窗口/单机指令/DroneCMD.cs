@@ -211,7 +211,7 @@ namespace GCS_Manger
             _mavlinkComm.PX4.Send(packet);
         }
 
-        private void bt_DeliverStart_Click(object sender, EventArgs e)
+        private void bt_DeliverTakeOff_Click(object sender, EventArgs e)
         {
             Form1.IsTips = true;
             byte[] packet;
@@ -224,6 +224,24 @@ namespace GCS_Manger
             //解锁
             packet = SetCMD.Arm(CMD_ID, 0);
             _mavlinkComm.PX4.Send(packet);
+
+        }
+
+        private void bt_AutoManage_Click(object sender, EventArgs e)
+        {
+            this.Invoke(new Action(() =>
+            {
+                Task.Run(async () =>
+                {
+                    while (true)
+                    {
+                        await _mavlinkComm.AppServerComm.Receive();
+                        Console.WriteLine($"从APP服务器收到: {_mavlinkComm.AppServerComm._msgReceiveFromApp.TakeOff.ToString()}");
+                    }
+                });
+
+            })); //机柜解码
         }
     }
+    
 }

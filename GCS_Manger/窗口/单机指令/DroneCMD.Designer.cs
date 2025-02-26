@@ -42,10 +42,11 @@
             this.uiLabel20 = new Sunny.UI.UILabel();
             this.bt_Takeoff = new Sunny.UI.UISymbolButton();
             this.bt_Arm = new Sunny.UI.UISymbolButton();
-            this.bt_DeliverStart = new Sunny.UI.UISymbolButton();
+            this.bt_Deliver = new Sunny.UI.UISymbolButton();
             this.bt_BoxRelease = new Sunny.UI.UISymbolButton();
             this.bt_BoxLock = new Sunny.UI.UISymbolButton();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.bt_AutoManage = new Sunny.UI.UISymbolButton();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -275,23 +276,23 @@
             this.bt_Arm.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.bt_Arm.Click += new System.EventHandler(this.bt_Arm_Click);
             // 
-            // bt_DeliverStart
+            // bt_Deliver
             // 
-            this.bt_DeliverStart.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.bt_DeliverStart.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
-            this.bt_DeliverStart.FillColor2 = System.Drawing.Color.Black;
-            this.bt_DeliverStart.FillColorGradient = true;
-            this.bt_DeliverStart.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_DeliverStart.Location = new System.Drawing.Point(61, 28);
-            this.bt_DeliverStart.MinimumSize = new System.Drawing.Size(1, 1);
-            this.bt_DeliverStart.Name = "bt_DeliverStart";
-            this.bt_DeliverStart.Size = new System.Drawing.Size(206, 35);
-            this.bt_DeliverStart.Symbol = 559653;
-            this.bt_DeliverStart.SymbolOffset = new System.Drawing.Point(0, 2);
-            this.bt_DeliverStart.TabIndex = 74;
-            this.bt_DeliverStart.Text = "起 飞";
-            this.bt_DeliverStart.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_DeliverStart.Click += new System.EventHandler(this.bt_DeliverStart_Click);
+            this.bt_Deliver.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.bt_Deliver.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.bt_Deliver.FillColor2 = System.Drawing.Color.Black;
+            this.bt_Deliver.FillColorGradient = true;
+            this.bt_Deliver.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_Deliver.Location = new System.Drawing.Point(61, 87);
+            this.bt_Deliver.MinimumSize = new System.Drawing.Size(1, 1);
+            this.bt_Deliver.Name = "bt_Deliver";
+            this.bt_Deliver.Size = new System.Drawing.Size(206, 35);
+            this.bt_Deliver.Symbol = 559653;
+            this.bt_Deliver.SymbolOffset = new System.Drawing.Point(0, 2);
+            this.bt_Deliver.TabIndex = 74;
+            this.bt_Deliver.Text = "起 飞";
+            this.bt_Deliver.TipsFont = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_Deliver.Click += new System.EventHandler(this.bt_DeliverTakeOff_Click);
             // 
             // bt_BoxRelease
             // 
@@ -300,7 +301,7 @@
             this.bt_BoxRelease.FillColor2 = System.Drawing.Color.Black;
             this.bt_BoxRelease.FillColorGradient = true;
             this.bt_BoxRelease.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_BoxRelease.Location = new System.Drawing.Point(61, 78);
+            this.bt_BoxRelease.Location = new System.Drawing.Point(61, 132);
             this.bt_BoxRelease.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_BoxRelease.Name = "bt_BoxRelease";
             this.bt_BoxRelease.Size = new System.Drawing.Size(99, 35);
@@ -318,7 +319,7 @@
             this.bt_BoxLock.FillColor2 = System.Drawing.Color.Black;
             this.bt_BoxLock.FillColorGradient = true;
             this.bt_BoxLock.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.bt_BoxLock.Location = new System.Drawing.Point(168, 78);
+            this.bt_BoxLock.Location = new System.Drawing.Point(168, 132);
             this.bt_BoxLock.MinimumSize = new System.Drawing.Size(1, 1);
             this.bt_BoxLock.Name = "bt_BoxLock";
             this.bt_BoxLock.Size = new System.Drawing.Size(99, 35);
@@ -331,21 +332,40 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.bt_AutoManage);
             this.groupBox1.Controls.Add(this.bt_BoxLock);
             this.groupBox1.Controls.Add(this.bt_BoxRelease);
-            this.groupBox1.Controls.Add(this.bt_DeliverStart);
-            this.groupBox1.Location = new System.Drawing.Point(32, 239);
+            this.groupBox1.Controls.Add(this.bt_Deliver);
+            this.groupBox1.Location = new System.Drawing.Point(32, 242);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(325, 131);
+            this.groupBox1.Size = new System.Drawing.Size(325, 191);
             this.groupBox1.TabIndex = 77;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "送餐指令";
+            // 
+            // bt_AutoManage
+            // 
+            this.bt_AutoManage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.bt_AutoManage.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(140)))));
+            this.bt_AutoManage.FillColor2 = System.Drawing.Color.Black;
+            this.bt_AutoManage.FillColorGradient = true;
+            this.bt_AutoManage.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_AutoManage.Location = new System.Drawing.Point(61, 42);
+            this.bt_AutoManage.MinimumSize = new System.Drawing.Size(1, 1);
+            this.bt_AutoManage.Name = "bt_AutoManage";
+            this.bt_AutoManage.Size = new System.Drawing.Size(206, 35);
+            this.bt_AutoManage.Symbol = 361912;
+            this.bt_AutoManage.SymbolOffset = new System.Drawing.Point(0, 1);
+            this.bt_AutoManage.TabIndex = 77;
+            this.bt_AutoManage.Text = "自动接管";
+            this.bt_AutoManage.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.bt_AutoManage.Click += new System.EventHandler(this.bt_AutoManage_Click);
             // 
             // DroneCMD
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(394, 399);
+            this.ClientSize = new System.Drawing.Size(394, 469);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.CheckBox_XboxCtrol);
             this.Controls.Add(this.bt_MissionFly);
@@ -393,9 +413,10 @@
         private Sunny.UI.UILabel uiLabel20;
         private Sunny.UI.UISymbolButton bt_Takeoff;
         private Sunny.UI.UISymbolButton bt_Arm;
-        private Sunny.UI.UISymbolButton bt_DeliverStart;
+        private Sunny.UI.UISymbolButton bt_Deliver;
         private Sunny.UI.UISymbolButton bt_BoxRelease;
         private Sunny.UI.UISymbolButton bt_BoxLock;
         private System.Windows.Forms.GroupBox groupBox1;
+        private Sunny.UI.UISymbolButton bt_AutoManage;
     }
 }
