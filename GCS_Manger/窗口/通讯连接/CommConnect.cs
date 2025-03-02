@@ -1046,11 +1046,30 @@ namespace GCS_Manger
             //RTK转发
             if (_milliTimer._count % (500 / _milliTimer.Interval) == 0)
             {
-                if (_mavlinkComm.RTKCommIn.ConnStatus && _mavlinkComm.RTKCommOut.ConnStatus)
-                {
-                    SendChange();
-                }
+                //if (_mavlinkComm.PX4.ConnStatus && _mavlinkComm.RTKComm.ConnStatus)
+                //{
+                //    bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
+                //    if (bytesRead > 0)
+                //    {
+                //        byte[] packet = SetCMD.RTCM(1, 0, buffer);
+                //        _mavlinkComm.PX4.Send(packet);
+                //        uint _ID = 1;
+                //        Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
+                //        Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
+                //        Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
+                //        Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
+                //    }
+                //    else
+                //    {
+                //        return;
+                //    }
+                //}
+                //if (_mavlinkComm.RTKCommIn.ConnStatus && _mavlinkComm.RTKCommOut.ConnStatus)
+                //{
+                //    SendChange();
+                //}
             }
+
 
             // 心跳包发送
             if (_milliTimer._count % (1000 / _milliTimer.Interval) == 0)
@@ -1079,6 +1098,11 @@ namespace GCS_Manger
                     while (_mavlinkComm.PX4.ConnStatus)
                     {
                         _mavlinkComm.PX4.Decode();
+                        //uint _ID = 1;
+                        //Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
+                        //Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
+                        //Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
+                        //Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
                     }
                 });
 
@@ -1135,8 +1159,8 @@ namespace GCS_Manger
                             bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
                             if (bytesRead > 0)
                             {
-                                byte[] packet = SetCMD.RTCM(1, 0, buffer);
-                                _mavlinkComm.PX4.Send(packet);
+                                SetCMD.RTCM(1, 0, buffer,_mavlinkComm);
+                                //_mavlinkComm.PX4.Send(packet);
                                 uint _ID = 1;
                                 Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
                                 Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
@@ -1205,23 +1229,23 @@ namespace GCS_Manger
         }
         private void SendChange()
         {
-            try
-            {
-                bytesRead = _mavlinkComm.RTKCommIn.Data().Read(buffer, 0, buffer.Length);
+            //try
+            //{
+            //    bytesRead = _mavlinkComm.RTKCommIn.Data().Read(buffer, 0, buffer.Length);
 
-                if (bytesRead > 0)
-                {
-                    _mavlinkComm.RTKCommOut.Send(buffer);
-                }
-                else
-                {
-                    return;
-                }
-            }
-            catch
-            {
+            //    if (bytesRead > 0)
+            //    {
+            //        _mavlinkComm.RTKCommOut.Send(buffer);
+            //    }
+            //    else
+            //    {
+            //        return;
+            //    }
+            //}
+            //catch
+            //{
 
-            }
+            //}
 
         }
 
