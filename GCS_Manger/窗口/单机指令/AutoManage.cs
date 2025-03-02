@@ -14,13 +14,17 @@ namespace GCS_Manger
     public class AutoManage
     {
         private MavlinkComm _mavlinkComm;
+        const int _ID = 1;
+        bool _active = false;
         public AutoManage(MavlinkComm mavlinkComm)
         {
             _mavlinkComm = mavlinkComm;
         }
-        public async Task AutoManageControl()
+
+        private bool ConnStatus=> _mavlinkComm.AppServerComm.ConnStatus && _mavlinkComm.CabinetComm.ConnStatus;
+        public bool Active => _active&& ConnStatus;
+        public async Task Start()
         {
-            const int _ID = 1;
             // 发往APP
             _mavlinkComm.AppServerComm._msgSendToApp.Lon = _mavlinkComm.PX4.DroneStates[_ID].GlobalPositionInt.lon;
             _mavlinkComm.AppServerComm._msgSendToApp.Lat = _mavlinkComm.PX4.DroneStates[_ID].GlobalPositionInt.lat;
@@ -78,8 +82,20 @@ namespace GCS_Manger
                 packet = SetCMD.Return(CMD_ID, 0);
                 _mavlinkComm.PX4.Send(packet);
             }
+            _active = true;
+        }
+        public void ShutOff()
+        {
+            _mavlinkComm.AppServerComm._msgSendToApp.DeliverAvailable = false;
+            _mavlinkComm.CabinetComm._msgSendToCabinet.LandApply = false;
 
 
+            byte[] packet;
+            const int CMD_ID = 0;
+            //返航
+            packet = SetCMD.Return(CMD_ID, 0);
+            _mavlinkComm.PX4.Send(packet);
+            _active = false;
         }
     }
 }

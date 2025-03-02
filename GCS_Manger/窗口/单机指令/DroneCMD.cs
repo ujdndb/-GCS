@@ -15,6 +15,7 @@ namespace GCS_Manger
     public partial class DroneCMD : UIForm
     {
         private MavlinkComm _mavlinkComm;
+        private AutoManage _autoManage;
         private MilliTimer _milliTimer = new MilliTimer();
         private XboxController _xboxController;
         private bool _xboxCtrol = false;
@@ -24,7 +25,7 @@ namespace GCS_Manger
             this.AutoScaleMode = AutoScaleMode.Dpi;
             InitializeComponent();
             _mavlinkComm = mavlinkComm;
-            
+            _autoManage = new AutoManage(_mavlinkComm);
         }
 
         private void DroneCMD_Load(object sender, EventArgs e)
@@ -229,6 +230,39 @@ namespace GCS_Manger
 
         private void bt_AutoManage_Click(object sender, EventArgs e)
         {
+            try
+            {
+
+                if (_autoManage.Active)
+                {
+                    //bt_AutoManage.Enabled = true;
+                    _autoManage.ShutOff();
+                    bt_AutoManage.FillColor = Color.FromArgb(0, 84, 140);
+                    bt_AutoManage.FillColor2 = Color.Black;
+                    bt_AutoManage.Text = "自动接管";
+                    return;
+                }
+                else
+                {
+                    //_autoManage.Start();
+                    if (_autoManage.Active)
+                    {
+                        //bt_AutoManage.Enabled = false;
+                        bt_AutoManage.Text = "成功";
+                        bt_AutoManage.FillColor = Color.FromArgb(80, 160, 255);
+                        bt_AutoManage.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+
+
             this.Invoke(new Action(() =>
             {
                 Task.Run(async () =>
