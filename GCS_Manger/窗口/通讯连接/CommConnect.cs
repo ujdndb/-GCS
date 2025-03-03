@@ -1161,11 +1161,11 @@ namespace GCS_Manger
                             {
                                 SetCMD.RTCM(1, 0, buffer,_mavlinkComm);
                                 //_mavlinkComm.PX4.Send(packet);
-                                uint _ID = 1;
-                                Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
-                                Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
-                                Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
-                                Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
+                                //uint _ID = 1;
+                                //Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
+                                //Console.WriteLine($"rtk_health: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_health}");
+                                //Console.WriteLine($"rtk_receiver_id: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_receiver_id}");
+                                //Console.WriteLine($"accuracy: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.accuracy}");
                             }
                             else
                             {
