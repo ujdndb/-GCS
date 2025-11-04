@@ -30,10 +30,10 @@
         {
             this.videoView = new LibVLCSharp.WinForms.VideoView();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.tb_rtspurl = new Sunny.UI.UITextBox();
+            this.uiLabel6 = new Sunny.UI.UILabel();
             this.bt_start = new Sunny.UI.UISymbolButton();
             this.bt_end = new Sunny.UI.UISymbolButton();
-            this.uiLabel6 = new Sunny.UI.UILabel();
-            this.tb_rtspurl = new Sunny.UI.UITextBox();
             ((System.ComponentModel.ISupportInitialize)(this.videoView)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -45,7 +45,7 @@
             this.videoView.Location = new System.Drawing.Point(0, 35);
             this.videoView.MediaPlayer = null;
             this.videoView.Name = "videoView";
-            this.videoView.Size = new System.Drawing.Size(689, 369);
+            this.videoView.Size = new System.Drawing.Size(1378, 738);
             this.videoView.TabIndex = 1;
             this.videoView.Text = "videoView1";
             // 
@@ -57,10 +57,36 @@
             this.panel1.Controls.Add(this.uiLabel6);
             this.panel1.Controls.Add(this.bt_start);
             this.panel1.Controls.Add(this.bt_end);
-            this.panel1.Location = new System.Drawing.Point(3, 406);
+            this.panel1.Location = new System.Drawing.Point(3, 694);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(797, 41);
             this.panel1.TabIndex = 4;
+            // 
+            // tb_rtspurl
+            // 
+            this.tb_rtspurl.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.tb_rtspurl.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.tb_rtspurl.Location = new System.Drawing.Point(84, 7);
+            this.tb_rtspurl.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tb_rtspurl.MinimumSize = new System.Drawing.Size(1, 16);
+            this.tb_rtspurl.Name = "tb_rtspurl";
+            this.tb_rtspurl.Padding = new System.Windows.Forms.Padding(5);
+            this.tb_rtspurl.ShowText = false;
+            this.tb_rtspurl.Size = new System.Drawing.Size(370, 29);
+            this.tb_rtspurl.TabIndex = 59;
+            this.tb_rtspurl.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.tb_rtspurl.Watermark = "";
+            // 
+            // uiLabel6
+            // 
+            this.uiLabel6.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel6.ForeColor = System.Drawing.Color.White;
+            this.uiLabel6.Location = new System.Drawing.Point(3, 9);
+            this.uiLabel6.Name = "uiLabel6";
+            this.uiLabel6.Size = new System.Drawing.Size(100, 23);
+            this.uiLabel6.TabIndex = 58;
+            this.uiLabel6.Text = "播放地址：";
+            this.uiLabel6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // bt_start
             // 
@@ -98,38 +124,12 @@
             this.bt_end.TipsFont = new System.Drawing.Font("微软雅黑", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.bt_end.Click += new System.EventHandler(this.bt_end_Click);
             // 
-            // uiLabel6
-            // 
-            this.uiLabel6.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.uiLabel6.ForeColor = System.Drawing.Color.White;
-            this.uiLabel6.Location = new System.Drawing.Point(3, 9);
-            this.uiLabel6.Name = "uiLabel6";
-            this.uiLabel6.Size = new System.Drawing.Size(100, 23);
-            this.uiLabel6.TabIndex = 58;
-            this.uiLabel6.Text = "播放地址：";
-            this.uiLabel6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // tb_rtspurl
-            // 
-            this.tb_rtspurl.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.tb_rtspurl.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.tb_rtspurl.Location = new System.Drawing.Point(84, 7);
-            this.tb_rtspurl.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.tb_rtspurl.MinimumSize = new System.Drawing.Size(1, 16);
-            this.tb_rtspurl.Name = "tb_rtspurl";
-            this.tb_rtspurl.Padding = new System.Windows.Forms.Padding(5);
-            this.tb_rtspurl.ShowText = false;
-            this.tb_rtspurl.Size = new System.Drawing.Size(370, 29);
-            this.tb_rtspurl.TabIndex = 59;
-            this.tb_rtspurl.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
-            this.tb_rtspurl.Watermark = "";
-            // 
             // Video
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(70)))), ((int)(((byte)(112)))));
-            this.ClientSize = new System.Drawing.Size(689, 450);
+            this.ClientSize = new System.Drawing.Size(1378, 738);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.videoView);
             this.Font = new System.Drawing.Font("微软雅黑", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));

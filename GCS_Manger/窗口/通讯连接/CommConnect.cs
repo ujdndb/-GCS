@@ -22,16 +22,20 @@ using System.Net;
 using System.Net.WebSockets;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Net.Sockets;
+using static GCS_Mavlink_Comm.CabinetComm;
 namespace GCS_Manger
 {
     public partial class CommConnect : UIForm
     {
         private MavlinkComm _mavlinkComm;
+        public TcpServerTransceiver _tcpServerTransceiver = null;
         private byte[] buffer = new byte[1024];
         private int bytesRead = 0;
+
         //保存配置信息
         private Config _config = new Config(Directory.GetCurrentDirectory() + "\\data\\Config\\", "Comm.ini");
-        
+        TcpServerTransceiver server = new TcpServerTransceiver();
         public CommConnect(MavlinkComm mavlinkComm)
         {
             this.AutoScaleMode = AutoScaleMode.Dpi;
@@ -54,6 +58,7 @@ namespace GCS_Manger
             RTK_Load();
             AppServerComm_Load();
             CabinetComm_Load();
+            TakeoffCabinetComm_Load();
         }
 
         /*******************************************初始化函数******************************/
@@ -423,14 +428,14 @@ namespace GCS_Manger
             tb_Cabinet_UDPAimIP.Text = _config.ConfigRd("Cabinet_Udp", "RemoteIP");
             if (Decimal.TryParse(_config.ConfigRd("Cabinet_Udp", "RemotePort"), out _tempPort)) tb_Cabinet_UDPAimPort.Text = _tempPort.ToString();
 
-            cb_CabinetType.SelectedIndex = (int)_mavlinkComm.CabinetComm.LinkType;
+            cb_LandCabinetType.SelectedIndex = (int)_mavlinkComm.CabinetComm.LinkType;
 
             if (_mavlinkComm.CabinetComm.ConnStatus)        //处于连接状态
             {
-                cb_CabinetType.Enabled = false;
-                bt_CabinetConnect.Text = "连接成功";
-                bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
-                bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                cb_LandCabinetType.Enabled = false;
+                bt_LandCabinetConnect.Text = "连接成功";
+                bt_LandCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                bt_LandCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
 
                 switch ((int)_mavlinkComm.CabinetComm.LinkType)
                 {
@@ -461,12 +466,80 @@ namespace GCS_Manger
             }
             else
             {
-                bt_CabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
-                bt_CabinetConnect.FillColor2 = Color.Black;
-                bt_CabinetConnect.Text = "连 接";
+                bt_LandCabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
+                bt_LandCabinetConnect.FillColor2 = Color.Black;
+                bt_LandCabinetConnect.Text = "连 接";
             }
 
         }
+        //起飞柜链接初始化
+        private void TakeoffCabinetComm_Load()
+        {
+            //串口初始化
+            string[] ports = SerialPort.GetPortNames();
+            cb_TakeoffCabinet_Port.Items.AddRange(ports);
+            cb_TakeoffCabinet_Port.SelectedIndex = 0;
+            cb_TakeoffCabinet_Port.SelectedIndex = 0;
+
+            cb_TakeoffCabinet_Port.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Port");
+            cb_TakeoffCabinet_Bauds.SelectedItem = _config.ConfigRd("Cabinet_Serial", "Baud");
+
+
+            decimal _tempPort;
+            // TCP预初始化
+            tb_TakeoffCabinet_TCPIP.Text = _config.ConfigRd("Cabinet_Tcp", "ServerIP");
+            if (Decimal.TryParse(_config.ConfigRd("Cabinet_Tcp", "ServerPort"), out _tempPort)) tb_TakeoffCabinet_TCPPort.Text = _tempPort.ToString();
+            // UDP预初始化
+            tb_TakeoffCabinet_UDPLocalIP.Text = _config.ConfigRd("Cabinet_Udp", "LocalIP");
+            if (Decimal.TryParse(_config.ConfigRd("Cabinet_Udp", "LocalPort"), out _tempPort)) tb_TakeoffCabinet_UDPLocalPort.Text = _tempPort.ToString();
+            tb_TakeoffCabinet_UDPAimIP.Text = _config.ConfigRd("Cabinet_Udp", "RemoteIP");
+            if (Decimal.TryParse(_config.ConfigRd("Cabinet_Udp", "RemotePort"), out _tempPort)) tb_TakeoffCabinet_UDPAimPort.Text = _tempPort.ToString();
+
+            cb_TakeoffCabinetType.SelectedIndex = (int)_mavlinkComm.TakeoffCabinetComm.LinkType;
+
+            if (_mavlinkComm.TakeoffCabinetComm.ConnStatus)        //处于连接状态
+            {
+                cb_TakeoffCabinetType.Enabled = false;
+                bt_TakeoffCabinetConnect.Text = "连接成功";
+                bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                bt_TakeoffCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                switch ((int)_mavlinkComm.TakeoffCabinetComm.LinkType)
+                {
+                    case 0:     // 串口
+                        {
+                            cb_TakeoffCabinet_Port.SelectedIndex = cb_uavSerialPort.FindStringExact(_mavlinkComm.TakeoffCabinetComm.PortName);
+                            cb_TakeoffCabinet_Bauds.Text = _mavlinkComm.TakeoffCabinetComm.BaudRate.ToString();
+
+                        }
+                        break;
+                    case 1:     // tcp
+                        {
+                            tb_TakeoffCabinet_TCPIP.Text = _mavlinkComm.TakeoffCabinetComm.TcpRemoteIp;
+                            tb_TakeoffCabinet_TCPPort.Text = _mavlinkComm.TakeoffCabinetComm.TcpRemotePort.ToString();
+                        }
+                        break;
+                    case 2:     // udp
+                        {
+                            tb_TakeoffCabinet_UDPLocalIP.Text = _mavlinkComm.TakeoffCabinetComm.UdpLocalIp;
+                            tb_TakeoffCabinet_UDPLocalPort.Text = _mavlinkComm.TakeoffCabinetComm.UdpLocalPort.ToString();
+                            tb_TakeoffCabinet_UDPAimIP.Text = _mavlinkComm.TakeoffCabinetComm.UdpRemoteIp;
+                            tb_TakeoffCabinet_UDPAimPort.Text = _mavlinkComm.TakeoffCabinetComm.UdpRemotePort.ToString();
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+            else
+            {
+                bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
+                bt_TakeoffCabinetConnect.FillColor2 = Color.Black;
+                bt_TakeoffCabinetConnect.Text = "连 接";
+            }
+
+        }
+
         /****************************************通讯配置******************************/
 
         //飞控连接类型
@@ -548,10 +621,10 @@ namespace GCS_Manger
                     break;
             }
         }
-        //机柜连接类型
-        private void cb_CabinetType_SelectedIndexChanged(object sender, EventArgs e)
+        //降落柜连接类型
+        private void cb_LandCabinetType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            switch (cb_CabinetType.SelectedIndex)
+            switch (cb_LandCabinetType.SelectedIndex)
             {
                 case 0:
                     tb_CabinetConnect.SelectedTab = Cabinet_COM;
@@ -562,9 +635,29 @@ namespace GCS_Manger
                 case 2:
                     tb_CabinetConnect.SelectedTab = Cabinet_UDP;
                     break;
-            }
+                case 3:
+                    tb_CabinetConnect.SelectedTab = Cabinet_TCP_SERVER;
+                    break;
 
+            }
         }
+
+        private void cb_TakeoffCabinetType_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            switch (cb_TakeoffCabinetType.SelectedIndex)
+            {
+                case 0:
+                    tb_TakeoffCabinetConnect.SelectedTab = TakeoffCabinet_COM;
+                    break;
+                case 1:
+                    tb_TakeoffCabinetConnect.SelectedTab = TakeoffCabinet_TCP;
+                    break;
+                case 2:
+                    tb_TakeoffCabinetConnect.SelectedTab = TakeoffCabinet_UDP;
+                    break;
+            }
+        }
+
         private void bt_PX4Connect_Click(object sender, EventArgs e)
         {
             try
@@ -963,32 +1056,32 @@ namespace GCS_Manger
             }
 
         }
-        //连接机柜
-        private void bt_CabinetConnect_Click(object sender, EventArgs e)
+        //连接降落柜
+        private void bt_LandCabinetConnect_Click(object sender, EventArgs e)
         {
             try
             {
                 if (_mavlinkComm.CabinetComm.ConnStatus)
                 {
-                    cb_CabinetType.Enabled = true;
+                    cb_LandCabinetType.Enabled = true;
                     _mavlinkComm.CabinetComm.Close();
-                    bt_CabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
-                    bt_CabinetConnect.FillColor2 = Color.Black;
-                    bt_CabinetConnect.Text = "连接";
+                    bt_LandCabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
+                    bt_LandCabinetConnect.FillColor2 = Color.Black;
+                    bt_LandCabinetConnect.Text = "连接";
                     return;
                 }
                 else
                 {
-                    switch (cb_CabinetType.SelectedIndex)
+                    switch (cb_LandCabinetType.SelectedIndex)
                     {
                         case 0:
                             _mavlinkComm.CabinetComm.Connect(cb_Cabinet_Port.Text, int.Parse(cb_Cabinet_Bauds.Text));
                             if (_mavlinkComm.CabinetComm.ConnStatus)
                             {
-                                cb_CabinetType.Enabled = false;
-                                bt_CabinetConnect.Text = "连接成功";
-                                bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
-                                bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                                cb_LandCabinetType.Enabled = false;
+                                bt_LandCabinetConnect.Text = "连接成功";
+                                bt_LandCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_LandCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
 
                                 _config.ConfigWr("Cabinet_Serial", "Port", cb_Cabinet_Port.Text);   // 配置记录
                                 _config.ConfigWr("Cabinet_Serial", "Baud", cb_Cabinet_Bauds.Text);
@@ -999,13 +1092,15 @@ namespace GCS_Manger
                             _mavlinkComm.CabinetComm.Connect(int.Parse(tb_Cabinet_TCPPort.Text), tb_Cabinet_TCPIP.Text);
                             if (_mavlinkComm.CabinetComm.ConnStatus)
                             {
-                                cb_CabinetType.Enabled = false;
-                                bt_CabinetConnect.Text = "连接成功";
-                                bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
-                                bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                                cb_LandCabinetType.Enabled = false;
+                                bt_LandCabinetConnect.Text = "连接成功";
+                                bt_LandCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_LandCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
 
                                 _config.ConfigWr("Cabinet_Tcp", "ServerIP", tb_Cabinet_TCPIP.Text);        // 配置记录
                                 _config.ConfigWr("Cabinet_Tcp", "ServerPort", tb_Cabinet_TCPPort.Text.ToString());
+                                _mavlinkComm.CabinetComm._msgSendToServer.Machine = "3";
+                                _mavlinkComm.CabinetComm.Send_server();
                                 CabinetDecode();
                             }
                             break;
@@ -1013,10 +1108,10 @@ namespace GCS_Manger
                             _mavlinkComm.CabinetComm.Connect(tb_Cabinet_UDPAimIP.Text, int.Parse(tb_Cabinet_UDPAimPort.Text), int.Parse(tb_Cabinet_UDPLocalPort.Text), tb_Cabinet_UDPLocalIP.Text);
                             if (_mavlinkComm.CabinetComm.ConnStatus)
                             {
-                                cb_CabinetType.Enabled = false;
-                                bt_CabinetConnect.Text = "连接成功";
-                                bt_CabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
-                                bt_CabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+                                cb_LandCabinetType.Enabled = false;
+                                bt_LandCabinetConnect.Text = "连接成功";
+                                bt_LandCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_LandCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
 
                                 _config.ConfigWr("Cabinet_Udp", "LocalIP", tb_Cabinet_UDPLocalIP.Text);    // 配置记录
                                 _config.ConfigWr("Cabinet_Udp", "LocalPort", tb_Cabinet_UDPLocalPort.Text.ToString());
@@ -1024,6 +1119,24 @@ namespace GCS_Manger
                                 _config.ConfigWr("Cabinet_Udp", "RemotePort", tb_Cabinet_UDPAimPort.Text.ToString());
                                 CabinetDecode();
                             }
+                            break;
+                        case 3:
+                           
+
+                            // 启动监听
+                            server.Start(int.Parse(tb_Cabinet_TCP_s_Port.Text));
+                            //if (_mavlinkComm.CabinetComm.ConnStatus)
+                            //{
+                                
+                                cb_LandCabinetType.Enabled = false;
+                                bt_LandCabinetConnect.Text = "连接成功";
+                                bt_LandCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_LandCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                                //_config.ConfigWr("Cabinet_Tcp", "ServerIP", tb_Cabinet_TCPIP.Text);        // 配置记录
+                                //_config.ConfigWr("Cabinet_Tcp", "ServerPort", tb_Cabinet_TCPPort.Text.ToString());
+                                //CabinetDecode_server();
+                            //}
                             break;
                     }
                 }
@@ -1036,6 +1149,80 @@ namespace GCS_Manger
             }
 
         }
+        //连接起飞柜
+        private void bt_TakeoffCabinetConnect_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (_mavlinkComm.TakeoffCabinetComm.ConnStatus)
+                {
+                    cb_TakeoffCabinetType.Enabled = true;
+                    _mavlinkComm.TakeoffCabinetComm.Close();
+                    bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(0, 84, 140);
+                    bt_TakeoffCabinetConnect.FillColor2 = Color.Black;
+                    bt_TakeoffCabinetConnect.Text = "连接";
+                    return;
+                }
+                else
+                {
+                    switch (cb_TakeoffCabinetType.SelectedIndex)
+                    {
+                        case 0:
+                            _mavlinkComm.TakeoffCabinetComm.Connect(cb_TakeoffCabinet_Port.Text, int.Parse(cb_TakeoffCabinet_Bauds.Text));
+                            if (_mavlinkComm.TakeoffCabinetComm.ConnStatus)
+                            {
+                                cb_TakeoffCabinetType.Enabled = false;
+                                bt_TakeoffCabinetConnect.Text = "连接成功";
+                                bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_TakeoffCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                                _config.ConfigWr("Cabinet_Serial", "Port", cb_TakeoffCabinet_Port.Text);   // 配置记录
+                                _config.ConfigWr("Cabinet_Serial", "Baud", cb_TakeoffCabinet_Bauds.Text);
+                                TakeoffCabinetDecode();
+                            }
+                            break;
+                        case 1:
+                            _mavlinkComm.TakeoffCabinetComm.Connect(int.Parse(tb_TakeoffCabinet_TCPPort.Text), tb_TakeoffCabinet_TCPIP.Text);
+                            if (_mavlinkComm.TakeoffCabinetComm.ConnStatus)
+                            {
+                                cb_TakeoffCabinetType.Enabled = false;
+                                bt_TakeoffCabinetConnect.Text = "连接成功";
+                                bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_TakeoffCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                                _config.ConfigWr("Cabinet_Tcp", "ServerIP", tb_TakeoffCabinet_TCPIP.Text);        // 配置记录
+                                _config.ConfigWr("Cabinet_Tcp", "ServerPort", tb_TakeoffCabinet_TCPPort.Text.ToString());
+                                TakeoffCabinetDecode();
+                            }
+                            break;
+                        case 2:
+                            _mavlinkComm.TakeoffCabinetComm.Connect(tb_TakeoffCabinet_UDPAimIP.Text, int.Parse(tb_TakeoffCabinet_UDPAimPort.Text), int.Parse(tb_TakeoffCabinet_UDPLocalPort.Text), tb_TakeoffCabinet_UDPLocalIP.Text);
+                            if (_mavlinkComm.TakeoffCabinetComm.ConnStatus)
+                            {
+                                cb_TakeoffCabinetType.Enabled = false;
+                                bt_TakeoffCabinetConnect.Text = "连接成功";
+                                bt_TakeoffCabinetConnect.FillColor = Color.FromArgb(80, 160, 255);
+                                bt_TakeoffCabinetConnect.FillColor2 = Color.FromArgb(80, 160, 255);
+
+                                _config.ConfigWr("Cabinet_Udp", "LocalIP", tb_TakeoffCabinet_UDPLocalIP.Text);    // 配置记录
+                                _config.ConfigWr("Cabinet_Udp", "LocalPort", tb_TakeoffCabinet_UDPLocalPort.Text.ToString());
+                                _config.ConfigWr("Cabinet_Udp", "RemoteIP", tb_TakeoffCabinet_UDPAimIP.Text);
+                                _config.ConfigWr("Cabinet_Udp", "RemotePort", tb_TakeoffCabinet_UDPAimPort.Text.ToString());
+                                TakeoffCabinetDecode();
+                            }
+                            break;
+                    }
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
         /***************************************时钟刷新******************************/
         private MilliTimer _milliTimer = new MilliTimer();
         private void TimerTick(object sender, EventArgs e)                      // 时钟刷新
@@ -1159,7 +1346,7 @@ namespace GCS_Manger
                             bytesRead = _mavlinkComm.RTKComm.Data().Read(buffer, 0, buffer.Length);
                             if (bytesRead > 0)
                             {
-                                SetCMD.RTCM(1, 0, buffer,_mavlinkComm);
+                                SetCMD.RTCM(255,190, buffer,_mavlinkComm);
                                 //_mavlinkComm.PX4.Send(packet);
                                 //uint _ID = 1;
                                 //Console.WriteLine($"rtk_rate: {_mavlinkComm.PX4.DroneStates[_ID].GPSRTK.rtk_rate}");
@@ -1198,7 +1385,6 @@ namespace GCS_Manger
         private void CabinetDecode()
         {
 
-
             this.Invoke(new Action(() =>
             {
                 Task.Run(() =>
@@ -1208,9 +1394,29 @@ namespace GCS_Manger
                         _mavlinkComm.CabinetComm.Receive();
                     }
                 });
-
-            })); //机柜解码
+            })); //降落柜柜解码
         }
+ 
+     
+
+        //起飞柜解码
+        private void TakeoffCabinetDecode()
+        {
+
+
+            this.Invoke(new Action(() =>
+            {
+                Task.Run(() =>
+                {
+                    while (_mavlinkComm.TakeoffCabinetComm.ConnStatus)
+                    {
+                        _mavlinkComm.TakeoffCabinetComm.Receive();
+                    }
+                });
+
+            })); //起飞柜解码
+        }
+
         private void AppServerDecode()
         {
 
@@ -1221,11 +1427,11 @@ namespace GCS_Manger
                     while (_mavlinkComm.AppServerComm.ConnStatus)
                     {
                        await _mavlinkComm.AppServerComm.Receive();
-                       Console.WriteLine($"从APP服务器收到: {_mavlinkComm.AppServerComm._msgReceiveFromApp.TakeOff.ToString()}");
+                       //Console.WriteLine($"从APP服务器收到: {_mavlinkComm.AppServerComm._msgReceiveFromApp.TakeOff.ToString()}");
                     }
                 });
 
-            })); //机柜解码
+            })); //APP解码
         }
         private void SendChange()
         {
@@ -1249,6 +1455,128 @@ namespace GCS_Manger
 
         }
 
-        
+        public class TcpServerTransceiver
+        {
+            public MavlinkComm _mavlinkComm;
+            private TcpListener _listener;
+            private List<TcpClient> _clients = new List<TcpClient>();
+            private CancellationTokenSource _cts;
+
+           
+
+            public bool IsRunning { get; private set; } = false;
+            bool FirstLink = true;
+
+            public void Start(int port)
+            {
+                if (IsRunning) return;
+
+                _listener = new TcpListener(IPAddress.Any, port);
+                _listener.Start();
+                _cts = new CancellationTokenSource();
+                IsRunning = true;
+
+                Task.Run(() => AcceptClientsAsync(_cts.Token));
+            }
+
+            private async Task AcceptClientsAsync(CancellationToken token)
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    try
+                    {
+                        TcpClient client = await _listener.AcceptTcpClientAsync();
+                        lock (_clients) _clients.Add(client);
+
+                        // 启动单独 Task 处理该客户端数据
+                        _ = Task.Run(() => HandleClientAsync(client, token));
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            private async Task HandleClientAsync(TcpClient client, CancellationToken token)
+            {
+                _mavlinkComm = new MavlinkComm();
+                var stream = client.GetStream();
+                var buffer = new byte[1024];
+                while (!token.IsCancellationRequested && client.Connected)
+                {
+                    try
+                    {
+                        int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length, token);
+                    
+                        if (bytesRead > 0)
+                       { // 客户端关闭连接
+                         // TODO: 处理客户端消息
+                            
+                            string messageJson = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+                        if (FirstLink)
+                            {
+                                Console.WriteLine($"忽略握手数据: {messageJson}");
+                                FirstLink = false;  // 标记以后不再忽略
+                                continue;
+                            }
+                            var message = JsonSerializer.Deserialize<MsgReceiveFromCabinet>(messageJson);
+                       
+                            _mavlinkComm.CabinetComm._msgReceiveFromCabinet = message;
+                            Console.WriteLine($"从机柜接收数据:ReadyToFly:{_mavlinkComm.CabinetComm._msgReceiveFromCabinet.ReadyToFly}  LandAvailable:{_mavlinkComm.CabinetComm._msgReceiveFromCabinet.LandAvailable} OrderNumber:{_mavlinkComm.CabinetComm._msgReceiveFromCabinet.OrderNumber}  BoxPosition:{_mavlinkComm.CabinetComm._msgReceiveFromCabinet.BoxPosition}");
+                        }
+                    }
+                    catch(Exception ex)
+                    {
+                        Console.WriteLine($"处理消息时出错: {ex.Message}");
+                        break;
+                    }
+                }
+
+                lock (_clients) _clients.Remove(client);
+                client.Close();
+            }
+
+            private void Stop()
+            {
+                if (!IsRunning) return;
+
+                _cts.Cancel();
+                _listener.Stop();
+
+                lock (_clients)
+                {
+                    foreach (var client in _clients) client.Close();
+                    _clients.Clear();
+                }
+
+                IsRunning = false;
+            }
+        }
+
+
+
+        private void groupBox8_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cb_TakeoffCabinetType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+      
+            
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox6_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+       
     }
 }
